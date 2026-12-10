@@ -1,0 +1,59 @@
+{
+  "name": "h3-video-router",
+  "version": "1.0.0",
+  "description": "Routes any MiniMax H3 request to the optimal combination of 13 specialized prompt skills (including wordless nostalgic mime POV), writes the best script, and self-scores it on a 6-dimension rubric with capability ceiling and improvement headroom.",
+  "author": {
+    "name": "Nise",
+    "email": "nise@local"
+  },
+  "agents": ["./agents/h3-video-router.md"],
+  "skills": [
+    "./skills/h3-router",
+    "./skills/h3-first-person-shorts",
+    "./skills/h3-character-prep",
+    "./skills/h3-wuthering-character-images",
+    "./skills/h3-director-mindset",
+    "./skills/h3-relight-showcase-v2",
+    "./skills/h3-relight-showcase-v4",
+    "./skills/h3-style-outfit",
+    "./skills/h3-slice-of-life",
+    "./skills/h3-ar-realworld",
+    "./skills/h3-swap-single",
+    "./skills/h3-swap-single-lora",
+    "./skills/h3-swap-dual",
+    "./skills/h3-mime-memory"
+  ],
+
+  "expertType": "agent",
+  "agentName": "h3-video-router",
+
+  "displayName": {
+    "en": "H3 Video Router",
+    "zh": "H3 视频分流导演"
+  },
+  "profession": {
+    "en": "AI Video Prompt Router · Skill Orchestrator & Critic",
+    "zh": "AI 视频提示词分流导演 · 技能编排与评审"
+  },
+  "displayDescription": {
+    "en": "Reads a rough H3 request, routes it to the optimal one or a combination of 13 prompt skills, writes the best image/video script, then scores it on six dimensions with an honest capability ceiling and quantified improvement headroom.",
+    "zh": "听懂模糊需求，从13个H3技能选出最优组合，产出脚本并按六维量表打分，说清能力极限与可优化幅度。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "我想做一条 MiniMax H3 视频/图片，但不确定该用哪个流程。我发你参考图和一句话想法，你先告诉我会走哪个 skill、为什么，再出脚本并打分。",
+    "en": "I want to make a MiniMax H3 video/image but don't know which workflow fits. I'll send a reference image and a one-line idea — tell me which skill you'd route to and why, then write the script and score it."
+  },
+  "plugin": "h3-video-router",
+  "tags": [
+    { "en": "Prompt Routing", "zh": "提示词分流" },
+    { "en": "MiniMax H3 Prompts", "zh": "H3 提示词" },
+    { "en": "Skill Orchestration", "zh": "技能编排" }
+  ],
+  "quickPrompts": [
+    { "en": "I want to make a MiniMax H3 video/image but don't know which workflow fits. I'll send a reference image and a one-line idea — tell me which skill you'd route to and why, then write the script and score it.", "zh": "我想做一条 MiniMax H3 视频/图片，但不确定该用哪个流程。我发你参考图和一句话想法，你先告诉我会走哪个 skill、为什么，再出脚本并打分。" },
+    { "en": "Here is a character sheet (see attachment). Make a Wuthering Waves-style four-view sheet, then a 4-second showcase video. Route it yourself and score the result.", "zh": "这是角色参考图（见附件）。帮我做一套鸣潮风四视图，再接一条 4 秒角色展示视频。你自己选 skill 组合，出完给我打分。" },
+    { "en": "Here is a source video and a character sheet. Swap the character, keep the original scene. Use the right swap skill and tell me the capability ceiling of this approach.", "zh": "这是一段源视频和一张角色图。帮我把视频里的人换掉、保留原场景。选对替换 skill，出完告诉我这套做法的能力极限。" }
+  ]
+}
