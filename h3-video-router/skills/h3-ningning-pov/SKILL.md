@@ -190,11 +190,14 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 | A. 静态纯环境牵引 | 用户要"她尚未入画、先闻其声" | 严格按上一条：零角色指代、零 `(S1)` 台词、只留画风 `<Subject 1>`、只写环境＋镜头缓推＋环境音 |
 | B. **动态并肩跟拍** | 用户要"两人一起走／侧身拍她走路／走路途中发现目标"（如夜店门口剧情） | 她**本就在画中**，不适用零角色指代规则；用下面四要素写，重点是**位移主体唯一＝同向同速跟拍** |
 
-**形态 B 四要素（缺一扣分，专治"倒退到门边"）**：
-1. **同向同速**：`The camera walks forward at a steady eye-level pace alongside her, holding her in a side three-quarter profile at a constant distance and a constant size in the frame — the two of them strolling side by side.` 镜头与她是**并列同行**，不是"她走向固定机位"也不是"镜头追她"。
-2. **只有背景掠过**：`The storefronts and awnings slide steadily backward past them with smooth natural parallax; only the background supplies the sense of forward movement.` 明确写出**位移只体现在背景视差**上。
-3. **双向否定防打架**：`no approach toward a fixed camera and no retreat` — 封死 H3 把"同行"脑补成"靠近固定机位"或"倒退"的路。
-4. **她只有转头、无纵深位移**：走路的视线变化写 `she turns her head toward the lens ... the focus then shifts past her to the street ahead, and she turns her head to follow that same direction`，**只转头、不给 `advances / walks toward / grows larger`**。走到门口停下后再交给下一拍（锁机＋她位移）。
+**形态 B 四要素（缺一扣分，专治"倒退到门边／背景放大"）**：
+
+> **2026-12-11 晚二次实测纠偏（硬性，覆盖上一版）**：即使写了 `walks forward alongside her at a constant distance`，H3 仍把她生成成"**面对镜头走＋背后参照物放大＝倒退感**"。根因：`forward alongside`＋背景视差被理解成**纵深位移**——她朝镜头走＋镜头同时后退跟拍，背景放大正是镜头后退的物理证据。**修法：把镜头运动从纵深前进改成纯横向平移（lateral truck）**，横向视差只有左右移动，不会让背景放大/缩小，从物理上根除倒退错觉。
+
+1. **纯横向平移，禁一切前后推拉**：`The camera travels sideways in a level, steady move at a walking pace, keeping a constant distance and a constant height beside her — the camera moves only parallel to the street, never pushing toward her and never pulling away from her.` 镜头只做**左右平移（lateral truck / tracking shot）**，绝不写 `walks forward / advances / follows behind` 等纵深位移词——这正是上一版被误解成"镜头后退"的元凶。
+2. **背景横向掠过＋距离恒定（关键）**：`The shopfronts and awnings slide horizontally across the frame from right to left and pass out of view at an even rate, their distance to the lens staying unchanged — a flat sideways parallax only, with no approach, no retreat, and no enlargement or shrinking of the background.` **必须写死 `distance staying unchanged` 与 `no enlargement or shrinking`**——"背景放大"就是镜头后退的证据，封死这条路。方向明确写 `from right to left`，不写含混的 `slide backward past them`。
+3. **她侧身朝前、走路时不看镜头**：`She walks at the same even pace in clean side profile, her face and body pointing along the street toward the right of the frame; the lens shows the side of her face and her profile, not her front, and she does not look at the camera while she walks.` 用 `clean side profile`＋`not her front` 明确朝向，别用抽象的 `side three-quarter profile`（H3 会生成成正脸朝镜头）。
+4. **转头是唯一朝向变化、无纵深位移**：走路的视线变化写 `she turns her head toward the lens ... the focus then lifts past her to the street ahead ... she turns her head onward to follow that direction`，**只转头、不给 `advances / walks toward / grows larger`**。走到门口停下后再交给下一拍（锁机＋她位移）。
 
 **形态 B 的角色/台词**：她既已入画，`subject_definitions` 就要完整写 `<Subject 1> is <角色>` ＋ `<Subject 2>` 画风，`retention_analysis` 按两人写；台词写进本镜 `(S1)`，不必顺延。判形态时以**用户描述为准**：只要出现"一起走／并肩／边走边／侧身拍她走路"就是 B，不要机械套 A 的零角色指代。
 
@@ -339,7 +342,7 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 | D2 格式20 | 逐镜独立代码块、一镜一块；每块六段齐全顺序正确、单镜 3–10s、块内只有一个 `[Shot 1]`；开头有分镜总表 |
 | D3 标签15 | Picture 作用域（设计图不单独建行）；retention 官方枚举；S 绑定一致 |
 | D4 一致20 | **新形象锚点齐全（栗棕粉梢长卷发/蓝紫眼/右侧双条银发卡/白水手服＋浅蓝百褶裙＋白及膝袜/无戒指）**；固定小动作与道具；记忆锚点回响；旧全粉发/低马尾/雾蓝眼/米色针织/银戒零出现；奇幻元素已排除；2.5D 非纯 3D；**脚本层零"我"——无视角者 `<Subject>`、无任何"我"的身体/位置描述、提示词里无 `I`/`my`/`the viewer`（4.5），出现即扣分** |
-| D5 镜头15 | **牵引拍先判形态（4.4）**：形态 A（她未入画）必须零角色指代——无 `Lili is not in frame`／`voice from beside the frame`／`no figure of her` 等点名或画外方位句、无 `(S1)` 画外音、无角色 `<Subject>`（只留画风），出现即扣 3–5 分；形态 B（用户要一起走／并肩／边走边发现）则她本就在画中，按 A 扣分属误判——改查四要素：同向同速＋只有背景掠过＋`no approach toward a fixed camera and no retreat`＋她只转头无纵深位移，缺一扣 3–5 分（H3 会把"同行"脑补成她倒退成第二位移主体）；牵引纯镜头所见无第三人称自描写；得知反应是反应句非诊断句；首次回头在接住拍（焦点切换非转身）；结尾不拍行为结果；**两层分离先判对（4.6/4.7 v1.4）：剧情是"我"的情绪→推/拉/摇/点，是"她"的位移→锁机让她动；把"她朝我走来"写成 push-in、或把"我想靠近"写成锁机，均为语义反转，扣分**；**"我"的反应按 4.6 映射（想靠近=推/远离=拉/否认=左右晃/同意=上下点），镜头运动单一、克制、缓停、主语为 the camera**；**她自己纵深位移（4.7）必查：机位锁死＋背景钉死＋只给她位移＋朝向不翻四要素齐全，位移主体唯一、无"她变大＋机位后退"混写、无"push-in＋背景钉死"自相矛盾，背景跟着动/人物倒退即扣分**；**无镜面/高反射面、无画面内可读文字（4.3）、无第二个宁宁或背景人形（4.4）、脚本层零"我"无身体入画（4.5），有则扣分** |
+| D5 镜头15 | **牵引拍先判形态（4.4）**：形态 A（她未入画）必须零角色指代——无 `Lili is not in frame`／`voice from beside the frame`／`no figure of her` 等点名或画外方位句、无 `(S1)` 画外音、无角色 `<Subject>`（只留画风），出现即扣 3–5 分；形态 B（用户要一起走／并肩／边走边发现）则她本就在画中，按 A 扣分属误判——改查四要素（2026-12-11 晚二次实测版）：纯横向平移 `lateral truck` 无前后推拉＋背景横向掠过且 `distance staying unchanged`／`no enlargement or shrinking`＋她 `clean side profile` 走路时不看镜头＋只转头无纵深位移，缺一扣 3–5 分（H3 会把"纵深同行"脑补成她面对镜头走＋镜头后退，背景放大＝倒退感）；牵引纯镜头所见无第三人称自描写；得知反应是反应句非诊断句；首次回头在接住拍（焦点切换非转身）；结尾不拍行为结果；**两层分离先判对（4.6/4.7 v1.4）：剧情是"我"的情绪→推/拉/摇/点，是"她"的位移→锁机让她动；把"她朝我走来"写成 push-in、或把"我想靠近"写成锁机，均为语义反转，扣分**；**"我"的反应按 4.6 映射（想靠近=推/远离=拉/否认=左右晃/同意=上下点），镜头运动单一、克制、缓停、主语为 the camera**；**她自己纵深位移（4.7）必查：机位锁死＋背景钉死＋只给她位移＋朝向不翻四要素齐全，位移主体唯一、无"她变大＋机位后退"混写、无"push-in＋背景钉死"自相矛盾，背景跟着动/人物倒退即扣分**；**无镜面/高反射面、无画面内可读文字（4.3）、无第二个宁宁或背景人形（4.4）、脚本层零"我"无身体入画（4.5），有则扣分** |
 | D6 音频15 | 纯正向无禁词；禁用句式未出现（"你怎么了""我理解你""你在我这儿不用"等）；无 BGM 违规；环境音先行 |
 
 评审卡格式与 router 一致：总分＋档位＋六维明细＋主要扣分＋能力极限＋可优化幅度（量化到维度）。**信息不全（如无宁宁形象图、无配音参考）时 D4/D6 必扣并写进能力极限，不虚高。**
@@ -358,7 +361,7 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 | 8 | 年龄 24 岁 | **23 岁本科毕业一年** |
 | 9 | 身份"灵活多变适合各题材" | 固定内核＋可变外壳分层 |
 
-**其他高频翻车**：**牵引拍点名"她不在画"或写"她的画外音来自镜头旁"→ H3 把她实体化，镜头一前进她就倒退到门边（4.4/4.7，2026-12-11 实测）**；**形态 B 动态并肩跟拍缺四要素（没写同向同速／没写只有背景掠过／没写 no retreat／让她纵深位移）→ 同样倒退到门边（4.4，2026-12-11 晚实测）**；纯 3D 画风误用；把宁宁写成妈系/长辈或奇幻学院生；便签写成"体谅你没钱"；结尾拍用户真的改变了行为；抬升拍连用同一句式；画面出现"我"的脸/镜子/倒影；**背景写"一个身影/她在中景"导致 H3 生成两个宁宁（4.4）**；**脚本里出现"我"的身体/视角者实体（手/袖口/前臂/first-person viewer）导致断肢、身份混淆、多女主（4.5，v1.3 起"我=镜头"）**；**把"我"的走近/摇头/点头写成人物动作而非镜头推/摇/点，H3 去构建不存在的视点主人（4.6）**；**把"她朝我走来"翻成"缓慢 push-in＋背景钉死"——push-in 是"我走向她"、与背景钉死互斥，语义反转成我追她而非她来找我（4.6/4.7 v1.4）**；**"她朝镜头走来"没锁机位与背景，导致街景跟着前移、人物倒退着走（4.7）**；**同一镜既写"她变大"又写"机位后退跟拍"，两个位移主体打架致背景乱涌（4.7）**；**镜头晃动写成 shaky cam/whip pan 大幅词致五官漂移画面糊（4.6）**；BGM 混入。
+**其他高频翻车**：**牵引拍点名"她不在画"或写"她的画外音来自镜头旁"→ H3 把她实体化，镜头一前进她就倒退到门边（4.4/4.7，2026-12-11 实测）**；**形态 B 用纵深同行 `walks forward alongside` → H3 生成"她面对镜头走＋背景参照物放大＝倒退感"（2026-12-11 晚二次实测）；必须改纯横向平移 lateral truck＋背景 `distance unchanged`／`no enlargement`＋她 `clean side profile` 走路时不看镜头（4.4）**；纯 3D 画风误用；把宁宁写成妈系/长辈或奇幻学院生；便签写成"体谅你没钱"；结尾拍用户真的改变了行为；抬升拍连用同一句式；画面出现"我"的脸/镜子/倒影；**背景写"一个身影/她在中景"导致 H3 生成两个宁宁（4.4）**；**脚本里出现"我"的身体/视角者实体（手/袖口/前臂/first-person viewer）导致断肢、身份混淆、多女主（4.5，v1.3 起"我=镜头"）**；**把"我"的走近/摇头/点头写成人物动作而非镜头推/摇/点，H3 去构建不存在的视点主人（4.6）**；**把"她朝我走来"翻成"缓慢 push-in＋背景钉死"——push-in 是"我走向她"、与背景钉死互斥，语义反转成我追她而非她来找我（4.6/4.7 v1.4）**；**"她朝镜头走来"没锁机位与背景，导致街景跟着前移、人物倒退着走（4.7）**；**同一镜既写"她变大"又写"机位后退跟拍"，两个位移主体打架致背景乱涌（4.7）**；**镜头晃动写成 shaky cam/whip pan 大幅词致五官漂移画面糊（4.6）**；BGM 混入。
 
 ## 八、合规提醒
 - "非真人"提示：按平台要求做，但**在后期叠加，不写进 H3 提示词的画面**（H3 渲染中文小字易乱码，见 4.3）；连续在线 2 小时弹窗同理走平台侧。
@@ -374,7 +377,7 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 - [ ] 诊断句/禁用句式零出现；情绪载体以动作/氛围为主，台词 ≤2 句点睛。
 - [ ] 六段齐全、标签一致、retention 枚举合法、单镜 ≤10s、无 BGM 违规。
 - [ ] **镜面与画面文字零出现**（4.3）：无玻璃/倒影/高反射面，无屏幕消息/角标/招牌/便签字迹/水印；信息走动作＋环境音＋台词；"非真人"标注后期叠加。
-- [ ] **单角色唯一性**（4.4）：**牵引拍先判形态**——形态 A（她未入画）零角色指代（不点名、不写画外方位、不建角色 `<Subject>`、无 `(S1)` 台词）；形态 B（一起走／并肩／边走边）她本就入画，改查同向同速＋只有背景掠过＋`no approach／no retreat`＋她只转头无纵深位移四要素；不写她的人形；每镜有 exactly-one-instance 约束；背景只有死物，无第二人形；有宁宁出镜的镜才建 `<Subject>`。
+- [ ] **单角色唯一性**（4.4）：**牵引拍先判形态**——形态 A（她未入画）零角色指代（不点名、不写画外方位、不建角色 `<Subject>`、无 `(S1)` 台词）；形态 B（一起走／并肩／边走边）她本就入画，改查纯横向平移 `lateral truck` 无纵深推拉＋背景横向掠过且 `distance unchanged`／`no enlargement`＋她 `clean side profile` 走路时不看镜头＋只转头无纵深位移四要素；不写她的人形；每镜有 exactly-one-instance 约束；背景只有死物，无第二人形；有宁宁出镜的镜才建 `<Subject>`。
 - [ ] **机位两层先判对**（4.6/4.7 v1.4）：先分清这一拍"谁在走"——"我"的情绪→情绪映射表；"她朝我走来"→锁机让她动，**绝不写 push-in**；无"push-in＋背景钉死"自相矛盾。
 - [ ] **情绪化机位**（4.6，每镜默认）：先定"我"这一拍的反应，按映射表选镜头运动——想靠近=推进/远离=拉远/否认=左右轻晃/同意=上下轻点/注意=焦点切换/凝视=定机；单一动作、幅度克制、缓停收尾；无 shaky cam/whip pan 大幅词。
 - [ ] **她的纵深位移**（4.7，命中走来/走近即查）：机位锁死＋背景钉死＋只给她位移＋朝向不翻四要素齐全；有脚步声由远及近作纵深线索；正面走来仍飘时按三档兜底降级。
