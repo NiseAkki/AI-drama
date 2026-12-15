@@ -1,7 +1,7 @@
 ---
 name: h3-ningning-pov
-description: "Ningning (宁宁)专属 POV 虚拟女友短剧 skill。当用户点名宁宁/这个角色，或要做第一人称情感陪伴类 40–60 秒 H3 短剧时使用。固化 21 轮定稿的宁宁人设（第 21 轮替换新形象：栗棕粉梢长卷发/蓝紫眼/双条银发卡/白水手服+浅蓝百褶裙/无戒指）、五拍 POV 框架、2.5D 画风口径、变量层插槽、情绪钩子与句式轮换、闯入机制、翻车避坑。核心机位口径：'我'在剧本层是人物、在提示词层只是一台镜头——脚本层零'我'表述；机位分两层不可互替：情绪机位层（'我'想靠近/在意=推进，远离/目送=拉远，否认=左右晃，同意=上下点，只表达我的情绪）与物理位移层（'她'朝我走来=锁机三脚架＋背景钉死＋只让她变大，绝不写 push-in；push-in=我走向她、必带背景视差，两者互斥）。产出六段式 H3 分镜脚本并按宁宁适配的 D1–D6 评审。Do not use for 10s Chinese dialogue scenes (h3-short-drama-director) or generic non-Ningning shorts."
-version: 1.4.0
+description: "Ningning (宁宁)专属 POV 虚拟女友短剧 skill。当用户点名宁宁/莉莉，或要做第一人称情感陪伴类 40–60 秒 H3 短剧时使用。固化 21 轮定稿的宁宁人设（第 21 轮替换新形象：栗棕粉梢长卷发/蓝紫眼/双条银发卡/白水手服+浅蓝百褶裙/无戒指）、五拍 POV 框架、2.5D 画风口径、变量层插槽、情绪钩子与句式轮换、闯入机制、翻车避坑。核心机位口径：'我'在剧本层是人物、在提示词层只是一台镜头——脚本层零'我'表述；机位分两层不可互替：情绪机位层（'我'想靠近/在意=推进，远离/目送=拉远，否认=左右晃，同意=上下点，只表达我的情绪）与物理位移层（'她'朝我走来=锁机三脚架＋背景钉死＋只让她变大，绝不写 push-in；push-in=我走向她、必带背景视差，两者互斥）。微表情/动作渐变口径：拒绝一秒完成，用空间扩散路径替代时间数字，hold→onset→spread&settle 三段式，完成态不得前置到角色定义/摘要。场景可渲染性口径：H3 读不懂的场景（night club/霓虹/复杂人群）一律降级为可画死物（bar＋门框＋暖光＋哑光墙＋画外人声）；场景词对≠场景身份像，身份不成立时按 A 模型能力极限（不扣脚本分、走画外声音＋行为＋台词交代）/ B 脚本缺硬锚点（可修扣分）二分；场景四锚＋身份判定＋六项合规审计，出稿前与抽帧后双查。产出六段式 H3 分镜脚本并按宁宁适配的 D1–D6 评审。Do not use for 10s Chinese dialogue scenes (h3-short-drama-director) or generic non-Ningning shorts."
+version: 1.5.2
 author: Nise
 ---
 
@@ -161,6 +161,12 @@ author: Nise
 - 尺度红线：改变落在认知不落在行为结果——结尾不要拍"用户真的出门了/收拾好了"，拍她的表情、视线落点、一个轻松定格；结尾的"我"反应（目送/怅然）转译成镜头缓拉远，不写"我"的身体（见 4.6）。
 
 ### 4.3 H3 渲染短板规避：镜面与文字（硬性口径）
+
+**★ 总纲：H3 没有负向提示词通道，正向提示词里的否定会被当成正向执行（2026-12-12 用户点明的模型级事实，最高优先级）**
+- 原理：MiniMax H3 不存在 negative prompt；写进正向词的 `no X` / `never X` / `does not X` / `without X`，模型会把 X 的**概念本身**当作要生成的内容读进去。所以"不许特写"会画出特写、"不看镜头"会看向镜头、"没有第二人"会招出第二人——**否定＝反向强调**。
+- **通用做法：一切画面/实体/外观/表演意图都写成正向陈述（描述"是什么"），不写"不是什么"。** 需要"她专注看花"就写 `her eyes stay on the flowers`，不写 `never looks at camera`；需要"全身"就写 `seen whole from head to feet at a steady distance`，不写 `no close-up`；需要"无戒指/手表"就**不提**戒指手表（靠参考图锁），不写 `no rings/no watch`；需要"她站定"就写 `already standing in place`，不写 `no one walking`。
+- **授权例外（实测有效、可保留的否定句）**：① 角色计数 `Exactly one instance ... never two`（4.4）；② 机位锁定 `no push-in / no pull-back / no zoom / no dolly / no truck / no retreat / no drift`（配正向 same-size／fixed-distance 锚句才生效）；③ 音频层 `no human voices` / `no music` / `Complete musical silence throughout`（无 BGM 硬约束）；④ `no change in scale`（same-size 配套）。除此之外**一律正向化**。
+
 H3 对**镜面/反射面**与**画面内文字**的渲染明显不稳——反射会糊、会漂移，文字会乱码、会变形。宁宁剧一律把信息从"画面渲染"转移到"动作＋声音＋背景交代"，按以下口径写：
 
 **镜面（能避就避）**
@@ -168,6 +174,13 @@ H3 对**镜面/反射面**与**画面内文字**的渲染明显不稳——反�
 - **不用 "no reflection in glass/screen" 这类否定句**——否定词会把镜面概念带进生成。改为在 detailed_description 用正面陈述落地：`The scene uses matte wood and fabric only, with no mirror-like surfaces in frame.`
 - 蓝紫眼睛的 `controlled specular` 只保留单点 catchlight，不写环境映照或程序化反射。
 - 受 4.2 红线约束：画面里永远没有"我"的脸、镜子、倒影。
+
+**视线落点（2026-12-12 实测追加，禁止"看镜头"否定句）**
+- 需要她"不看镜头"（牵引拍/练球/忙自己的事）时，**用视线落点正向句**、不写否定句：`her eyes stay on her ball and the racket` / `her gaze stays on the court ahead` / `her attention stays on the props in her hands`。
+- **禁** `never looks into the camera` / `never turns toward the lens` / `does not look at the camera`——否定暗示把"看镜头"概念带进生成（与镜面否定句同族；第 9 轮 `no body in frame` 补出腿也是此理）。实测：镜 1 写了 `never looks into it` 仍生成她正脸对镜头微笑。
+- 配合 subject_definitions 的 `a faint constant smile`（甜妹底色）时必须同时给出注意力落点，如 `a soft faint smile while her attention stays on her own play`，否则特写镜头会被读成"对镜微笑"。
+
+**静态"不看镜头"拍必须用侧脸＋横向偏离落点（2026-12-12 第9轮实测，硬性）**：视线落点句 `her eyes stay on the flowers in her arms` 只在**有持续动作**的拍有效（走下台阶时 H3 注意力被位移占住，镜2 实测全程低头成功）；**静态停住的拍（牵引/发现）落点若在怀里＝与镜头同方向**，H3 必然渲成正脸直视（镜1/镜3 实测翻车）。此类拍必须：① 身体＋头＋脸一起写成侧向 `Her upper body, head and face are turned clearly to [left/right] side into a near-profile view`，`the lens sees the side of her face rather than its front`；② 视线落点移到**横向偏离镜头光轴的第三方道具**（侧边的 planter / leaves），不落在怀里；③ **朝向句放 detailed_description 段首**，并加 `from the opening frame`＋`hold that sideward turn from the first frame to the last` 贯穿锚；④ 察觉/发现的戏剧张力只靠**指尖微动作＋浅笑收放**，禁写 `some small presence caught her attention`／`her head inclines`（会让 H3 先渲"抬头察觉"＝正脸直视）。侧向锚句若排在"察觉"句之后会失效（镜3 r14 前半正脸、后半侧脸；提到段首后 r15 全程侧脸）。
 
 **文字（交给后期，不交给 H3）**
 - 画面内不出现需要 H3 渲染的可读文字：手机屏幕消息、招牌、菜单字、便签字迹、字幕、角标。
@@ -204,6 +217,13 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 **每一镜都加单实例约束**
 - 有宁宁出镜的镜头，detailed_description 场景定调后写：`Exactly one instance of <Subject N> appears in this shot — the same Ningning, never two. The background holds only empty matte furniture, a plain wall and soft light, with no second figure of her and no other woman.`
 - `<Picture 1>` 只作身份参考，绝不写成场景里的第二个实体；`<Subject N>` 是画面里唯一的她。
+- 角色计数的 `exactly one / never two` 是本节授权的有效写法，与 4.3"镜面/文字不用否定句"不冲突（见本节末）。
+
+**取景距离全镜一致（2026-12-12 实测追加，硬性）**：同一镜内不得既写"她在远处"（`across the net` / `on the far half` / `in the distance`）又写"看清服装细节"（`read clearly at medium distance` / `the outfit reads clearly`）。远景看不清细节、中景才看得清，两诉求冲突时 H3 的折中方案是**前景拉一个特写她展示服装＋背景保留一个她满足"远处"**＝双女主（用户实测：网球场镜1生成"前景特写白裙精灵＋背景球场第二个白裙人"）。修法：**全镜锁定一个取景距离**——横移/中景镜统一用 `held at a steady medium distance that shows her from head to feet`，删掉所有 `read clearly ... at medium distance`；要交代外观靠 `<Subject 1>` 定义与 `<Picture 1>` 参考图，不靠镜头拉近。取景距离一旦定下，全镜（summary＋detailed_description＋retention）保持一致。
+
+**首帧取景：正向句必写，半身/特写可接受（2026-12-12 第6轮定稿，从"硬否决"降级；用户裁定"乙"）**：即使全镜已锁中景、即使全用正向句，H3 仍可能在**开头几帧**给半身/脸部特写，再跳回全身中景（实测：石阶捧花镜第5轮 f1–f3 特写＋直视镜头，第6轮改正向句后 f1–f4 半身但视线已低垂、f5 起全身）。**这是模型固有先验**——H3 看到 `<Subject 1>` 详细外貌定义就把镜头渲成人像近景开场，正向句压不住。**裁定：首帧半身/特写不再作为否决项、不再为此反复重跑**（边际收益为零，第4/5/6 三轮均卡此点）。通过条件改为只看四项：① 视线正确（该镜不看镜头时 `her eyes stay on ...`，无直视）；② 单角色唯一；③ 服装锚点齐全；④ 中段全身中景稳定。四项全过即判该镜通过，首帧半身接受。
+
+仍须保留的正向句写法（它们能修好"看镜头/视线"，不是为消除特写）：summary 写 `A woman in a white dress is already [doing X], seen whole from head to feet at a steady medium distance, her eyes lowered to [object].`；detailed_description 在 `[Shot 1]` 场景定调后用 `The camera holds one fixed medium distance from the first frame to the last: Lili is seen whole from head to feet, and her body stays exactly the same size in every frame — no push-in, no pull-back, no zoom.`（`no push-in/pull-back/zoom` 是治拉远授权句，可留）。**全文禁写 `no opening close-up` / `no face close-up` / `opening beat (牵引)`**（否定句会把"特写"概念招进来，且第5轮实证诱发直视）。本条是取景距离一致性的特例，与上面"取景距离全镜一致"配套执行。
 
 **连续镜"双女主"闸门（2026-12-11 晚实测，硬性）**：相邻两镜都写她位移时，H3 会把**上一镜的行走状态**与**本镜的出场位移**叠加，生成两个她（用户实测：Shot 2 台词前出现"一个还在行走、一个从酒吧门里出来"）。**修法：需要她"已在某处"的镜头，写成首帧即已站定、零出场位移**——`She is already standing in place just outside the doorway ... holding her position at an unchanging distance and an unchanging size in the frame for the entire shot`，并正向补 `there is no one walking, no one arriving and no one coming out of the doorway anywhere in the frame`。**禁** `steps into view`／`advances into the glow`／`walks in`／`steps close` 等出场位移词，summary 与 soundscape 也要同步删（`as she steps close` 改 `a gentle rustle of her sleeve`）。上一镜已经走到门口，本镜就让她直接站在门口说话，不要再"走进来"一次。
 
@@ -239,6 +259,10 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 - **首次回头（接住拍）写成焦点/视线转向**，不是身体转身：`the focus turns to her for the first time`。
 - **物理接触场景**：需要"碰手背/递物"时，只拍她那一侧（她伸手停在半空、她的指尖轻触某处后收回），不写"我"的手回应；"我"的接收靠她的表情与视线确认。**剧本层允许"我"伸手这个动作，但提示词层必须转译成她单侧动作＋镜头轻推进**，绝不写出一只"我的手"。
 
+**递物后的紧接镜禁止"两者之间持有"措辞（2026-12-12 第10轮实测，硬性）**：若上一镜是"她把花/物递向镜头"，下一镜（破防/专属）**禁写** `Having offered the flowers`／`the bunch held between them`／`toward her lips` 等暗示"我"在场接物的措辞——实测即使删了 `between them` 仍会渲出一只画外"我的手"握花（因上一镜递物语义延续）。**修法**：把道具改写成**全程只在她自己手里**——summary 与 detailed 都写 `the bunch held in her own arms against her own chest the entire time`／`gathered in the crook of her own arm`，删掉一切"递/接/between them/向镜头举"的动作；用 `The grass, the path and that one figure are all that appear` 正向锁定画内只有她。**注意**：正文中禁写 `nothing enters the frame from outside` 这类否定句（H3 无负向通道，会把"画外伸手"概念带进来），只用正向"只有她与环境"句。
+
+**破防娇羞必须给物理动作锚（2026-12-12 第10轮实测，硬性）**：破防不能只写抽象情绪词（`freezes`／`color rises`／`eyes dart away`）——实测这些会被甜笑＋近距盖过，渲成全程甜笑无破防。**必须给一个 H3 能渲的具体物理动作**：`one of her own hands rises to cover her own mouth`＋`a sweet smile slips out between her own fingers`（手掩嘴＋笑从指缝透出），或 `peeks at the lens over the top of her own bouquet`（花上方偷瞄）。破防闭环＝撩（practiced gleam 偷瞄）→ 自己先破（手掩嘴／脸红到耳尖／眼神躲闪）→ 甜笑从指缝透出、红晕留住。道具（花束）改由她**另一只手臂**抱持，避免与掩嘴手抢同一只手造成断肢/多余手。
+
 ### 4.6 情绪化机位语言：默认映射表（2026-12-11 v1.4 硬性，出稿默认）
 **核心**：镜头是"我"的表达器官。剧本里"我"的每个**情绪反应**，**默认转译成一种镜头运动**。这套映射是出稿默认值——写 detailed_description 时先问"这一拍'我'的情绪是什么"，再按表选机位，无需逐集确认。H3 对纯镜头运动（推/拉/摇/点）的还原远好于对人物相对位移的还原，所以这是安全区。
 
@@ -259,7 +283,8 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 | **她朝我走来／她走开（"她"主动）** | **不走本表 → 4.7 锁机** | `The camera is locked off on a tripod... Only she advances toward the lens...` |
 
 **运动分寸（防糊铁律）**
-- **单一动作**：一个镜头只做一种机位运动（推/拉/摇/点/定 选一），幅度 微小、克制、慢，结尾 `easing to a steady stop`；禁复合运动（推＋环绕＋升降叠加）。
+- **单一动作（默认）**：一个镜头只做一种机位运动（推/拉/摇/点/定 选一），幅度 微小、克制、慢，结尾 `easing to a steady stop`；禁复合运动（推＋环绕＋升降**同时叠加**）。
+- **剧情指定的串接机位（2026-12-12 例外，硬性）**：默认仍是一镜一动作；但**当剧情明确要求一个镜头内先后完成两段机位动作**（如"以她为中心环绕→镜头下降仰视＝我坐下看她"）时，允许**串接**，不算违规复合运动。串接四条件缺一不可：① **显式串行**——前一段必须 `After the arc has come fully to rest` / `once the ... has stopped` 明确收尾后，后一段才开始，两段绝不同时（叠加仍禁）；② **每段各写一次缓停**，主语永远 `the camera`；③ **位移主体唯一**——全程只有镜头动，`same size in every frame`／`distance staying unchanged` 护栏照写（环绕时也一样，防拉远）；④ **只有一个位移来源**——两段都是镜头动、她不动（她是环绕中心、位置与大小恒定），不得同时让她位移。轨迹写到提示词里，不写"我"的身体／`seated`／`sit down`——"坐下"一律转译成机位视高下降＋tilt up（S13「我=镜头」，脚本层零"我"）。**串接靠剧情契约成立，不靠情绪映射表**——它不属于 4.6 情绪映射表的"我的反应"，而是用户明确指定的调度，因此不套"单一动作"扣分；审计时按本节四要素判，不按"复合运动"扣分。**失败兜底**：H3 若只执行其中一段（实测常见于环绕/下降二选一），拆成相邻两镜（镜a 环绕＋镜b 下降仰视），后一镜按 4.4 首帧站定零出场位移处理。
 - **晃动只给"动摇/否认"用**：且必须是 `gently`／`restrained`／`once` 的小幅，禁 `shaky cam`／`handheld shake`／`whip pan` 大幅词（会触发五官漂移、画面糊）。
 - **主语永远是镜头**：`the camera`／`the frame`／`the focus`，不是"我"也不是她的身体。
 
@@ -280,7 +305,7 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 | ③ 只给她位移 | `Only she advances toward the lens, her figure growing steadily larger, her feet landing one after another on the same fixed pavement.` |
 | ④ 朝向不翻 | `Her face and body remain oriented toward the lens for the entire approach.` |
 
-**内联 S4 机位规则**（S13 不挂 S4，必须自带）：三脚架锁定（locked-off）＝构图/焦距/地平线首尾不变，**仅人物在画框内运动**；一个镜头一个主运动＋写明速度，禁复合运动（推＋环绕＋升降）。对应 S4 翻车条目"人物一动镜头跟着飘 → 写明三脚架锁定、背景静止、仅人物在画框内运动"。
+**内联 S4 机位规则**（S13 不挂 S4，必须自带）：三脚架锁定（locked-off）＝构图/焦距/地平线首尾不变，**仅人物在画框内运动**；一个镜头一个主运动＋写明速度，禁复合运动（推＋环绕＋升降）。对应 S4 翻车条目"人物一动镜头跟着飘 → 写明三脚架锁定、背景静止、仅人物在画框内运动"。**例外**：剧情明确指定的两段机位串接（见 4.6「剧情指定的串接机位」）不按此条判违规，但须满足其四条件。
 
 **三档兜底（正面走来仍飘时依次降级，无单一默认）**
 1. **斜向走来**：`she walks along the street on a slight diagonal toward the fixed lens`——斜切给视差线索，H3 最容易算对。
@@ -293,6 +318,101 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 - 一个镜头只有一个位移来源：要么镜头动（4.6 情绪化机位），要么她动（本节），不能混。
 - **写"她变大／approaching"就绝不写机位后退**；写"镜头跟随恒定距离"就绝不写"她变大"。两个位移主体一起写必崩。
 - "跟拍／陪她走"这类双位移写法**列为高风险、默认不用**——需要时用 `The camera keeps a constant distance in front of her, matching her pace; she stays the same apparent size while the storefronts slide past behind her.` 并把相对关系写死。**"我=镜头"体系下不必再纠结"视点主人在不在画内"——跟拍的风险只来自位移主体是否唯一，与"我"出不出镜无关。**
+
+### 4.8 微表情/动作渐变时序：拒绝"一秒完成"（2026-12-14 用户实测，硬性）
+
+**现象**：用户实测 H3 把脸红、笑容浮现、眼神躲闪这类变化在约 1 秒内切完——"应该是慌乱表情保持 2–3 秒，然后面部逐渐变红，结果一秒就红透了"。这不是模型做不到，是提示词把"完成态"当成起点喂给了它。本节所有规则适用于**一切非位移的情绪/面色/微表情/小动作变化**（脸红、僵住、笑容浮出、眼神飘开、肩膀缩、手抬起捂脸等）；位移仍走 4.6/4.7。
+
+**三个压缩源（写前逐一排查，命中即改）**
+
+| 压缩源 | 典型错写 | 为什么会被压缩 | 修法 |
+|---|---|---|---|
+| ① **完成态前置** | `subject_definitions` 写 `the least direct gaze makes her freeze, flush pink to the very tips of her pointed elf ears`；`summary` 写 `cracks into a full flush`；`soundscape` 写 `the flush still burning` | H3 把角色定义/摘要里的状态词当成**角色固有属性**，首帧就渲染出来，detailed_description 里再写渐变也没用 | 角色定义只保留**易感倾向**（`her composure is brittle under a direct look`），具体完成态**只在 detailed_description 的渐变段出现**一次；summary 只写"变化正在开始"，soundscape 不描写颜色 |
+| ② **瞬间动词** | `the color floods` / `turns pink` / `snaps` / `cracks into` / `bursts into` / `both hands fly up` / `eyes dart away` | 这些是"切换完成"语义，H3 直接渲成跳变帧 | 全部换成过程动词（见 4.8.2 替换表），只描述正在发生的第一丝与扩散路径 |
+| ③ **中间帧缺失** | 只写起点（慌乱）＋终点（红透），没有路径 | H3 没有可走的中间状态，只能一帧插值到位 | 用**空间扩散路径**代替时间数字，逐区推进（见 4.8.1） |
+
+**4.8.1 核心技巧：用空间路径替代时间数字（本节第一铁律）**
+H3 对 `over three seconds` / `slowly` 这类抽象时长词不敏感，但对"**先从这里开始、再到那里、最后到那里**"的逐区推进极敏感。把"逐渐变红"写成可见的空间旅程，时间感自然长出来：
+`a faint pink begins to gather at the center of her cheeks → spreads outward across the cheekbones → reaches the rims of her pale pink glasses → arrives last at the very tips of her pointed elf ears → settles and holds`
+四级路径 ≈ 2–3 秒的渐进感。**每级之间用 `then` / `before` / `last` 显式串接，不要写在同一句里并列罗列**（并列会被渲成"同时全红"）。
+
+**4.8.2 渐变三段式（hold → onset → spread & settle）——缺一段即扣分**
+任何一个情绪/微表情变化，detailed_description 内必须依次写足三段，主语是她、镜头保持定机：
+
+| 段 | 占镜比例 | 功能 | 逐字可用模板 |
+|---|---|---|---|
+| ① **保持段 hold** | 前 35–45% | 先给"尚未变化的慌乱态"，全段静止不动，给可见静态锚 | `For the opening stretch she holds a flustered stillness, lips parted, eyes wide and fixed on the lens, her complexion still at its natural pale tone.` |
+| ② **起段 onset** | 中 25–35% | 变化**开始**，只出现第一丝，位置限定在一个小区域 | `Only then does the faintest pink begin to gather at the center of her cheeks, small and tentative.` |
+| ③ **扩散＋落定 spread & settle** | 后 30–40% | 从起点逐区向外扩散，到峰值后停住不褪 | `The warmth spreads outward little by little, across the cheekbones, up to the rims of her glasses, and last to the tips of her pointed elf ears, deepening slowly until it settles and holds there.` |
+
+- **保持段必须静态且可看**：眼睛/嘴/肩给可见特征，但全段不动；写 `holds ... still`／`remains at its natural pale tone`，**不在这一段写任何变化**。这是用户要的"慌乱保持 2–3 秒"。
+- **起段只给第一丝**：`the faintest`／`barely visible`／`begins to gather`，绝不写 `floods`／`turns pink`。
+- **落定要停住**：`settles and holds`／`stays at its peak`／`does not fade`，让峰值留住（莉莉人设要求红晕不立刻退）。
+
+**4.8.3 瞬间动词 → 渐进动词替换表（写提示词时照此改写）**
+
+| 禁（瞬间/完成态，不要写进提示词） | 用（过程态，逐字可写） |
+|---|---|
+| `the color floods` / `turns pink` / `goes red` / `flushes` / `crimson` | `the faintest pink begins to gather` / `a slow warmth creeps up` / `color deepens little by little` |
+| `snaps` / `cracks into` / `bursts into` / `breaks into a smile` | `the smile surfaces slowly` / `a small smile works its way out` / `the corners lift little by little` |
+| `her eyes dart away` | `her gaze slips away slowly, then returns in a small hesitant flick` |
+| `both hands fly up to cover her face` | `one hand drifts up to cover her own mouth, slowly, and the other follows after` |
+| `her shoulders draw in` | `her shoulders fold in gradually` |
+| `freezes for half a beat` | `holds perfectly still for a long, suspended beat` |
+| `the color climbs to her ears` | `the warmth reaches her ear tips last, after her cheeks and glasses` |
+
+> ⚠️ 此表是**给写提示词的人**看的：按 4.3 总纲，禁词不能写成 `no floods`／`never snaps` 塞进提示词（否定＝反向强调），只需在正文里改用右列写法、左列零出现。
+
+**4.8.4 时长预算与拆镜（硬性）**
+- 一个完整渐变（hold＋onset＋spread＋settle）**至少 6 秒**；3–4 秒镜只够渲染一个阶段。
+- 莉莉破防原设计"冻结→爆红→乱躲→娇羞"四级压一镜必被压缩。**拆镜优于提速**：① 保持＋起段镜（5–6s，定机，只到"第一丝粉"）；② 扩散＋落定＋娇羞镜（6–8s，定机，红晕逐级爬到耳尖并留住）。两镜之间台词不重复（4.4 台词去重闸门）。
+- **台词落在 hold 段或 settle 段**，绝不落在渐变进行中——口型动作会抢走 H3 的渲染预算，渐变被压回一秒。
+- 渐变镜必须**定机**（`The camera holds completely steady, centered on her face,`），镜头一动 H3 把变化归因给机位运动，微表情被压缩（与 4.6 定机映射一致）。
+- `overall_soundscape` 只写气息/环境音，不描述颜色或情绪变化，避免完成态语义从音频段二次进入。
+
+**D5 扣分**：完成态前置到 `subject_definitions`/`summary`/soundscape 扣 3–5 分；缺 hold/onset/spread 任一段扣 2–3 分；出现瞬间动词扣 2–3 分；完整渐变压进 <6 秒镜扣 2 分；渐变镜有机位运动扣 2 分。
+
+### 4.9 场景可渲染性：H3 读不懂的场景一律降级（2026-12-14 用户实测，硬性）
+
+**现象**：夜店/酒吧题材实测整段素材不可用——H3 读不懂 `night club`，渲成霓虹闪烁的抽象空间；读不懂复杂人群/灯效，背景乱涌甚至冒出第二个她。用户结论"无法理解夜店，改成酒吧"。**场景翻车是整镜不可用级，比机位/表情偏差严重，出稿前必须先过场景关。**
+
+**核心口径**：场景只写 **H3 画得出、单镜头能稳定复现的死物**——哑光墙＋单一暖光源＋一个具体地点名词＋画外人群声。任何"氛围先于几何"的场景词（夜店/舞池/livehouse/霓虹街）降级为等价的可画死物场景。
+
+**H3 场景词表（写脚本/审计首选）**
+
+| 可渲染（正向写，直接用） | 不可渲染（换说法） |
+|---|---|
+| `bar` — 昏暗暖光＋门框＋暖色溢出 | `night club`／`club`／`livehouse`／`舞池` → 换 `bar`＋门框＋`warm amber light spilling through the doorway` |
+| `a small round table`／`cloth banquette`／`matte wall`／`doorway` | `crowded dance floor`／`neon signage`／`strobe lights`／`LED screen` → 删，改 `indistinct conversation beyond frame`／`soft clink of cups` |
+| `soft diffused daylight`（窗光，不写玻璃本身） | 玻璃幕墙／水面倒影／镜面／金属高反射 → 改哑光材质（4.3） |
+| `warm amber light`／`warm 2700K fill`（单一暖源） | 彩色射灯／频闪／多色切换／逆光剪影 → 删，单一暖色温 |
+
+**场景四锚（每镜 detailed_description 必写齐，缺一扣分）**
+1. **地点名词**：具体可画（`a bar just past the door`／`a quiet street`／`a small café`），禁抽象氛围词当场景（`a lively nightspot`）。
+2. **哑光材质**：`matte walls and a cloth banquette only`——一次性把镜面/玻璃/高反射挡在画外（与 4.3 一致）。
+3. **单一光源**：一镜一个色温（`warm amber`／`warm 2700K fill`），不写频闪/多色/霓虹招牌；光源交代靠溢出（`warm light spilling through the doorway`）不靠可见灯具。
+4. **画外人群**：其他客人只作声音（`indistinct conversation beyond frame`／`an occasional soft clink of cups`），画内不进第二人形（与 4.4 单实例一致）。
+
+**场景—动作耦合（两条硬约束）**
+- **家具静止**：椅子/凳子/杯子零位移，不写后移、拉开、拖动、滑动（H3 会脑补第二人操作家具→冒出新手/比例失调，S14 闸门通用）。"被等待"靠静态死物（折好的餐巾、桌面留白），不靠家具动作。
+- **背景钉死**：场景描述与位移层联动——她纵深位移时机位锁死＋背景钉死（4.7）；纯横向平移时背景 `distance unchanged`（4.4 形态 B）；**禁把场景写成"跟着她动"**（会生成倒退感/双女主）。
+
+**跨镜场景一致**：同一场戏的墙材质/家具/光色/门框位置跨镜复用同一组锚句；分镜总表每镜写清场景，禁无交代的"街边↔室内""白天↔夜晚""吧台↔卡座"跳变。
+
+**D5 扣分**：场景词在不可渲染表（`night club` 等）扣 3–5 分（整镜不可用级）；缺场景四锚任一项扣 1–2 分；画内出现镜面/霓虹/可读招牌/第二人形扣 2–4 分；家具写位移或背景跟着动扣 2–4 分；跨镜场景无交代跳变扣 2 分。
+
+**4.9.1 场景词对 ≠ 场景身份像（2026-12-14 用户纠正，硬性）**
+用户实测：脚本写 `bar` 没问题、输出也没跑偏，但 H3 只给"晚上的一家普通店／霓虹室内灯光的店"——**场景身份立不住**。`night club` 渲成普通店、`bar` 渲成霓虹灯店，根因可能是模型没训练该场景（能力极限），也可能是脚本没给具体硬锚点（可修）。两者必须分开判，禁把"场景不像"一律甩给脚本：
+
+| | **A 模型能力极限**（场景身份渲不出） | **B 脚本描述不足**（可修） |
+|---|---|---|
+| 信号 | 换 3 轮说法仍只出通用夜场符号（霓虹＋空墙＋暖光）；场景词低频/复合（night club／livehouse／居酒屋）；硬锚点渲不出 | 脚本只写抽象氛围（`a dim place`／`nightlife vibe`）或只写 matte wall／banquette，**单一镜里零硬锚点** |
+| 判别实验 | 写 `a wooden bar counter with bottle shelves and high stools` 单跑一镜——渲不出吧台＝A；渲得出但原脚本没写＝B | 同左 |
+| 处理 | 场景身份交给**画外声音＋她的行为＋台词**交代（杯盏声／人声嗡鸣＋推门倚吧台＋"姐姐带你见见世面"），画面只求不违和；或换可渲染场景。**记入评审卡能力极限栏，不扣脚本分** | 场景名词保留，单一镜补 ≥2 个可画硬锚点＋画外场所音，扣脚本分重写 |
+
+**场景身份两判法**：① 抽帧盲测——遮掉台词只看画面，观众能否报出场所名（认成"一家店/室内"＝身份不成立）；② 硬锚点计数——吧台／酒架／高脚凳／杯盏／门框／卡座，单镜 ≥2 个可辨才算身份立住。H3 对酒吧/夜店只会给"夜晚＋霓虹＋室内"通用符号，给不出锁定场所的硬锚点，**这是已知能力边界，不是脚本错误**。
+
+**出稿自检接入**：见 §9 场景审计项；跑片后抽帧审计模板（`output/审计记录/_模板_抽帧审计.md` §②）按两层查——I 身份判定（不成立）→ II 根因二分（A 记能力极限不扣分／B 改脚本扣分）→ III 合规 6 项。
 
 ## 五、H3 输出规范（六段式 ＋ 宁宁五拍）
 
@@ -321,6 +441,7 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 - 段首先写 1–2 句 2.5D 画风与 2700K 暖光定调，再写 `[Shot 1]`——**每镜代码块内只有一个 `[Shot 1]`**，因为是逐镜独立交付。
 - 单镜内部用自然播放顺序叙事，**不写硬秒数分段**（时间戳仅用于多镜切点，逐镜交付下不使用）。切镜靠分镜总表编号，不靠 `At MM:SS.mmm`。
 - **五拍通过分镜总表映射到镜头**：牵引（纯镜头所见＋视线落点＋环境音，脚本层零"我"）→ 发现（双向发现＋反应句＋2–3s 软化＋物理转折锚点）→ 接住（她进入应对＋首次焦点切换）→ 抬升（焦点落她频率增加＋2–3 签名细节＋≤2 句点睛台词；"我"的被抬高转译为镜头缓推近）→ 专属（焦点锁定＋签名/修复锚点＋定格／目送缓拉远）。每拍的"我"反应按 4.6 映射表写成镜头运动。一拍可拆 1–2 镜，每镜独立成块。
+- **微表情/动作渐变走 4.8（2026-12-14 硬性）**：凡脸红/僵住/笑容浮出/眼神躲闪/手抬起等情绪变化，detailed_description 内按 hold→onset→spread&settle 三段写足、用空间扩散路径替代时间数字、完成态只在本段出现一次；角色定义/summary/soundscape 只写易感倾向或变化起点，禁提前写出完成态。
 - 台词格式：`<Subject 1> (S1) says, <d>[Chinese] 台词原文</d>`（熙云 V4 写法，同行写、仅保留基础标点）；画外音仅两人以上场景用。
 - **画面内文字一律不交给 H3 生成**（4.3）：不写屏幕消息、角标、招牌、菜单字、便签字迹、水印。信息改由动作＋环境音＋summary 交代＋中文台词承载；`<d>[...]</d>` 台词属声音层，不受此限。
 - 对话与单点动作同步音效只留在 detailed_description。
@@ -346,7 +467,7 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 | D2 格式20 | 逐镜独立代码块、一镜一块；每块六段齐全顺序正确、单镜 3–10s、块内只有一个 `[Shot 1]`；开头有分镜总表 |
 | D3 标签15 | Picture 作用域（设计图不单独建行）；retention 官方枚举；S 绑定一致 |
 | D4 一致20 | **新形象锚点齐全（栗棕粉梢长卷发/蓝紫眼/右侧双条银发卡/白水手服＋浅蓝百褶裙＋白及膝袜/无戒指）**；固定小动作与道具；记忆锚点回响；旧全粉发/低马尾/雾蓝眼/米色针织/银戒零出现；奇幻元素已排除；2.5D 非纯 3D；**脚本层零"我"——无视角者 `<Subject>`、无任何"我"的身体/位置描述、提示词里无 `I`/`my`/`the viewer`（4.5），出现即扣分** |
-| D5 镜头15 | **连续镜台词去重（4.4）：相邻两镜禁用同一句台词／同一开头，出现即扣 2–3 分——H3 会把上一镜台词状态带到本镜说两遍**；**连续镜零出场位移（4.4 双女主闸门）：后一镜她应"已在某处"时必须首帧站定、距/大小全程不变，禁 `steps into view`／`advances into the glow`／`walks in`／`steps close`（含 summary/soundscape），出现即扣 3–5 分——H3 会把上一镜行走状态与本镜出场叠加成两个她**；**牵引拍先判形态（4.4）**：形态 A（她未入画）必须零角色指代——无 `Lili is not in frame`／`voice from beside the frame`／`no figure of her` 等点名或画外方位句、无 `(S1)` 画外音、无角色 `<Subject>`（只留画风），出现即扣 3–5 分；形态 B（用户要一起走／并肩／边走边发现）则她本就在画中，按 A 扣分属误判——改查四要素（2026-12-11 晚二次实测版）：纯横向平移 `lateral truck` 无前后推拉＋背景横向掠过且 `distance staying unchanged`／`no enlargement or shrinking`＋她 `clean side profile` 走路时不看镜头＋只转头无纵深位移，缺一扣 3–5 分（H3 会把"纵深同行"脑补成她面对镜头走＋镜头后退，背景放大＝倒退感）；牵引纯镜头所见无第三人称自描写；得知反应是反应句非诊断句；首次回头在接住拍（焦点切换非转身）；结尾不拍行为结果；**两层分离先判对（4.6/4.7 v1.4）：剧情是"我"的情绪→推/拉/摇/点，是"她"的位移→锁机让她动；把"她朝我走来"写成 push-in、或把"我想靠近"写成锁机，均为语义反转，扣分**；**"我"的反应按 4.6 映射（想靠近=推/远离=拉/否认=左右晃/同意=上下点），镜头运动单一、克制、缓停、主语为 the camera**；**她自己纵深位移（4.7）必查：机位锁死＋背景钉死＋只给她位移＋朝向不翻四要素齐全，位移主体唯一、无"她变大＋机位后退"混写、无"push-in＋背景钉死"自相矛盾，背景跟着动/人物倒退即扣分**；**无镜面/高反射面、无画面内可读文字（4.3）、无第二个宁宁或背景人形（4.4）、脚本层零"我"无身体入画（4.5），有则扣分** |
+| D5 镜头15 | **视线落点正向句（4.3，2026-12-12 实测）：她"不看镜头"必须用 `her eyes stay on ...` 视线落点正向句，禁 `never looks into the camera`／`never turns toward the lens` 否定句，出现否定式即扣 2–4 分——否定暗示把"看镜头"带进画面（用户实测练球镜生成正脸对镜微笑）**；**取景距离全镜一致（4.4，2026-12-12 实测）：同镜不得既写"她在球网对面/远景"（across the net / on the far half）又写"看清服装细节"（read clearly at medium distance），冲突即 H3 折中成"前景特写＋背景第二个她"＝双女主，出现即扣 3–5 分；横移/推拉镜统一写 `held at a steady medium distance showing her from head to feet`**；**连续镜台词去重（4.4）：相邻两镜禁用同一句台词／同一开头，出现即扣 2–3 分——H3 会把上一镜台词状态带到本镜说两遍**；**连续镜零出场位移（4.4 双女主闸门）：后一镜她应"已在某处"时必须首帧站定、距/大小全程不变，禁 `steps into view`／`advances into the glow`／`walks in`／`steps close`（含 summary/soundscape），出现即扣 3–5 分——H3 会把上一镜行走状态与本镜出场叠加成两个她**；**牵引拍先判形态（4.4）**：形态 A（她未入画）必须零角色指代——无 `Lili is not in frame`／`voice from beside the frame`／`no figure of her` 等点名或画外方位句、无 `(S1)` 画外音、无角色 `<Subject>`（只留画风），出现即扣 3–5 分；形态 B（用户要一起走／并肩／边走边发现）则她本就在画中，按 A 扣分属误判——改查四要素（2026-12-11 晚二次实测版）：纯横向平移 `lateral truck` 无前后推拉＋背景横向掠过且 `distance staying unchanged`／`no enlargement or shrinking`＋她 `clean side profile` 走路时不看镜头＋只转头无纵深位移，缺一扣 3–5 分（H3 会把"纵深同行"脑补成她面对镜头走＋镜头后退，背景放大＝倒退感）；牵引纯镜头所见无第三人称自描写；得知反应是反应句非诊断句；首次回头在接住拍（焦点切换非转身）；结尾不拍行为结果；**两层分离先判对（4.6/4.7 v1.4）：剧情是"我"的情绪→推/拉/摇/点，是"她"的位移→锁机让她动；把"她朝我走来"写成 push-in、或把"我想靠近"写成锁机，均为语义反转，扣分**；**"我"的反应按 4.6 映射（想靠近=推/远离=拉/否认=左右晃/同意=上下点），镜头运动单一、克制、缓停、主语为 the camera**；**剧情指定串接机位（4.6 例外）：剧情明确要求一镜内先后两段机位（环绕→下降仰视等）时，不按"复合运动"扣分，改查四要素（显式 After 分隔／各段缓停／位移主体唯一＋same size／主语 camera 且"坐下"写成机位下降而非 seated），缺一扣 3–5 分**；**她自己纵深位移（4.7）必查：机位锁死＋背景钉死＋只给她位移＋朝向不翻四要素齐全，位移主体唯一、无"她变大＋机位后退"混写、无"push-in＋背景钉死"自相矛盾，背景跟着动/人物倒退即扣分**；**无镜面/高反射面、无画面内可读文字（4.3）、无第二个宁宁或背景人形（4.4）、脚本层零"我"无身体入画（4.5），有则扣分**；**微表情/动作渐变（4.8，2026-12-14 实测）：凡脸红/僵住/笑容浮出/眼神躲闪/手抬起等情绪变化，完成态前置到 subject_definitions／summary／soundscape 扣 3–5 分；缺 hold→onset→spread&settle 任一段扣 2–3 分；出现 floods／turns pink／snaps／bursts into／fly up／dart away 等瞬间动词扣 2–3 分；完整渐变压进 <6 秒镜扣 2 分；渐变镜有机位运动扣 2 分；用空间扩散路径（颧骨→镜框→耳尖）逐区推进且落定停住为满分写法**；**场景可渲染性（4.9，2026-12-14 用户实测）：场景词落在不可渲染表（`night club`／`club`／`livehouse`／`舞池`）扣 3–5 分（整镜不可用级，换 `bar`＋门框＋暖色溢出）；缺场景四锚（地点名词/哑光材质/单一暖光源/画外人群）任一项扣 1–2 分；画内出现镜面/霓虹/可读招牌/第二人形扣 2–4 分；家具写位移或背景跟着动扣 2–4 分；跨镜场景无交代跳变扣 2 分；**身份归因二分（4.9.1）：场景身份"不像酒吧/夜店"若判 A（H3 只出霓虹空壳、换 3 轮说法仍渲不出硬锚点）＝模型能力极限，记入评审卡能力极限栏、不扣脚本分，走画外声音＋她的行为＋台词交代场所；判 B（脚本零硬锚点、只写抽象氛围）才扣脚本分并补 ≥2 个可画硬锚点；禁把"场景不像"一律甩给脚本**；六项场景审计见抽帧模板 §②** |
 | D6 音频15 | 纯正向无禁词；禁用句式未出现（"你怎么了""我理解你""你在我这儿不用"等）；无 BGM 违规；环境音先行 |
 
 评审卡格式与 router 一致：总分＋档位＋六维明细＋主要扣分＋能力极限＋可优化幅度（量化到维度）。**信息不全（如无宁宁形象图、无配音参考）时 D4/D6 必扣并写进能力极限，不虚高。**
@@ -365,7 +486,7 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 | 8 | 年龄 24 岁 | **23 岁本科毕业一年** |
 | 9 | 身份"灵活多变适合各题材" | 固定内核＋可变外壳分层 |
 
-**其他高频翻车**：**相邻两镜用同一句台词／同一开头 → H3 把上一镜台词带到本镜说两遍（2026-12-11 晚实测），一句话只在一镜说完整、下镜接新信息（4.4）**；**相邻镜都让她位移 → H3 叠加出两个她（一个还在走、一个从门里出来；2026-12-11 晚实测），后一镜须首帧站定零出场位移，禁 steps into view／advances into the glow／walks in（4.4）**；**牵引拍点名"她不在画"或写"她的画外音来自镜头旁"→ H3 把她实体化，镜头一前进她就倒退到门边（4.4/4.7，2026-12-11 实测）**；**形态 B 用纵深同行 `walks forward alongside` → H3 生成"她面对镜头走＋背景参照物放大＝倒退感"（2026-12-11 晚二次实测）；必须改纯横向平移 lateral truck＋背景 `distance unchanged`／`no enlargement`＋她 `clean side profile` 走路时不看镜头（4.4）**；纯 3D 画风误用；把宁宁写成妈系/长辈或奇幻学院生；便签写成"体谅你没钱"；结尾拍用户真的改变了行为；抬升拍连用同一句式；画面出现"我"的脸/镜子/倒影；**背景写"一个身影/她在中景"导致 H3 生成两个宁宁（4.4）**；**脚本里出现"我"的身体/视角者实体（手/袖口/前臂/first-person viewer）导致断肢、身份混淆、多女主（4.5，v1.3 起"我=镜头"）**；**把"我"的走近/摇头/点头写成人物动作而非镜头推/摇/点，H3 去构建不存在的视点主人（4.6）**；**把"她朝我走来"翻成"缓慢 push-in＋背景钉死"——push-in 是"我走向她"、与背景钉死互斥，语义反转成我追她而非她来找我（4.6/4.7 v1.4）**；**"她朝镜头走来"没锁机位与背景，导致街景跟着前移、人物倒退着走（4.7）**；**同一镜既写"她变大"又写"机位后退跟拍"，两个位移主体打架致背景乱涌（4.7）**；**镜头晃动写成 shaky cam/whip pan 大幅词致五官漂移画面糊（4.6）**；BGM 混入。
+**其他高频翻车**：**相邻两镜用同一句台词／同一开头 → H3 把上一镜台词带到本镜说两遍（2026-12-11 晚实测），一句话只在一镜说完整、下镜接新信息（4.4）**；**相邻镜都让她位移 → H3 叠加出两个她（一个还在走、一个从门里出来；2026-12-11 晚实测），后一镜须首帧站定零出场位移，禁 steps into view／advances into the glow／walks in（4.4）**；**牵引拍点名"她不在画"或写"她的画外音来自镜头旁"→ H3 把她实体化，镜头一前进她就倒退到门边（4.4/4.7，2026-12-11 实测）**；**形态 B 用纵深同行 `walks forward alongside` → H3 生成"她面对镜头走＋背景参照物放大＝倒退感"（2026-12-11 晚二次实测）；必须改纯横向平移 lateral truck＋背景 `distance unchanged`／`no enlargement`＋她 `clean side profile` 走路时不看镜头（4.4）**；纯 3D 画风误用；把宁宁写成妈系/长辈或奇幻学院生；便签写成"体谅你没钱"；结尾拍用户真的改变了行为；抬升拍连用同一句式；画面出现"我"的脸/镜子/倒影；**背景写"一个身影/她在中景"导致 H3 生成两个宁宁（4.4）**；**同镜既写"她在球网对面/远景"又写"read clearly at medium distance 看清服装"→ H3 折中成前景特写＋背景第二个她（4.4 取景距离全镜一致，2026-12-12 实测）**；**写 `never looks into the camera`／`never turns toward the lens` 想让她不看镜头 → 反而生成正脸对镜微笑，改用视线落点正向句 `her eyes stay on ...`（4.3，2026-12-12 实测）**；**脚本里出现"我"的身体/视角者实体（手/袖口/前臂/first-person viewer）导致断肢、身份混淆、多女主（4.5，v1.3 起"我=镜头"）**；**把"我"的走近/摇头/点头写成人物动作而非镜头推/摇/点，H3 去构建不存在的视点主人（4.6）**；**把"她朝我走来"翻成"缓慢 push-in＋背景钉死"——push-in 是"我走向她"、与背景钉死互斥，语义反转成我追她而非她来找我（4.6/4.7 v1.4）**；**"她朝镜头走来"没锁机位与背景，导致街景跟着前移、人物倒退着走（4.7）**；**同一镜既写"她变大"又写"机位后退跟拍"，两个位移主体打架致背景乱涌（4.7）**；**镜头晃动写成 shaky cam/whip pan 大幅词致五官漂移画面糊（4.6）**；**微表情一秒完成（2026-12-14 用户实测）：`the color floods`／`turns pink`／`cracks into a full flush`＋`freezes for half a beat`＝约 1 秒跳变，没有用户要的"慌乱保持 2–3 秒再逐渐变红"——三源：完成态前置到角色定义/摘要（首帧就渲）、瞬间动词、中间帧缺失；改为完成态只在 detailed_description 出现一次＋hold→onset→spread&settle 三段式＋空间扩散路径（颧骨→镜框→耳尖）逐区推进＋定机＋≥6 秒或拆镜（4.8）**；**场景读不懂（2026-12-14 用户实测）：`night club`／`club`／`livehouse`／`舞池`／霓虹频闪／复杂人群 → H3 渲成霓虹闪烁的抽象空间、背景乱涌、冒出第二个她，整段不可用；换 `bar`＋门框＋暖色溢出＋哑光墙＋画外人声杯盏，场景四锚写齐（4.9）；家具位移/背景跟着动同样致场景崩**；**把"场景不像"一律判脚本错（2026-12-14 纠正）：脚本写 `bar` 也没跑偏，但 H3 只渲出霓虹空壳/普通店，场景身份立不住——先做 A/B 二分（4.9.1 / 抽帧模板 §② II），判 A 记能力极限不扣分、走画外声音＋行为＋台词交代，判 B 才补硬锚点扣脚本分**；BGM 混入。
 
 ## 八、合规提醒
 - "非真人"提示：按平台要求做，但**在后期叠加，不写进 H3 提示词的画面**（H3 渲染中文小字易乱码，见 4.3）；连续在线 2 小时弹窗同理走平台侧。
@@ -383,15 +504,25 @@ H3 在 POV 场景里高概率把"背景中的她"渲染成**第二个完整人�
 - [ ] **镜面与画面文字零出现**（4.3）：无玻璃/倒影/高反射面，无屏幕消息/角标/招牌/便签字迹/水印；信息走动作＋环境音＋台词；"非真人"标注后期叠加。
 - [ ] **连续镜台词去重**（4.4）：逐镜列出每个 `<d>...</d>` 开头，相邻镜不得同句／同开头（含近义变体），一句话只在一镜说完整，下镜接新信息。
 - [ ] **连续镜零出场位移**（4.4，后一镜她应"已在某处"时必查）：首帧即站定、距离与大小全程不变；禁 `steps into view`／`advances into`／`walks in`／`steps close`（summary/soundscape 同步删）；正向句 `no one walking, no one arriving, no one coming out`；防双女主。
+- [ ] **视线落点正向句**（4.3，2026-12-12 实测）：凡"她不看镜头"的镜头，逐镜确认写的是 `her eyes stay on ...` 正向句，全文无 `never looks into the camera`／`never turns toward the lens`／`does not look at the camera`；有 `constant smile` 的镜必须同时给注意力落点。
+- [ ] **静态不看镜头拍用侧脸锚**（4.3，2026-12-12 第9轮实测）：牵引/发现等**静态停住**的拍，先判有无持续动作——无动作则必须侧脸 `turned clearly to [side] into a near-profile view`＋落点移到横向侧向道具（非怀里）＋朝向句**放段首**＋`from the opening frame ... hold to the last` 贯穿锚＋察觉只靠指尖/浅笑（禁 presence/head inclines）；有持续动作（如走下台阶）落点句够用。正反例见第9轮审计。**快动作叠加时（第10轮）：急停 skid-stop 若朝镜头方向会压过侧脸锚渲成正脸——把急停位移改成"沿侧脸方向的横向急停" `moving only along that same sideward direction, she checks her steps into a skid-stop`，侧脸锚加 `and through every frame`，可保住侧脸。**
+- [ ] **递物后紧接镜零"我的手"**（4.5，2026-12-12 第10轮实测）：上一镜递花/递物后，下一镜（破防/专属）全文无 `having offered`、`held between them`、`toward her lips`、`extends toward` 等"我接物"暗示；道具改写成 `held in her own arms against her own chest the entire time`，画内只有她与环境；**禁** `nothing enters the frame from outside` 否定句。有画外"我的手"握物即不通过。
+- [ ] **破防娇羞有物理动作锚**（4.5，2026-12-12 第10轮实测）：仅写 `freezes`／`color rises`／`eyes dart away` 抽象情绪会被甜笑盖过渲不出破防——必须有具体物理动作 `one of her own hands rises to cover her own mouth`＋`smile slips out between her own fingers`（手掩嘴笑）或 `peeks over the top of her own bouquet`；道具由她另一只手臂抱持，避免抢手断肢。
+- [ ] **取景距离全镜一致**（4.4，2026-12-12 实测）：逐镜确认只用一个取景距离——不得同镜既出现 `across the net`／`on the far half`／`in the distance` 又出现 `read clearly ... at medium distance`；横移/推拉镜写 `held at a steady medium distance showing her from head to feet`，summary＋detailed_description＋retention 距离一致。
+- [ ] **首帧取景（降级为可接受）**（4.4，2026-12-12 第6轮定稿／用户裁定乙）：**首帧半身/特写不再是否决项、不为此重跑**——只要 ① 视线正确（不看镜头的镜 `her eyes stay on ...`、无直视）② 单角色唯一 ③ 服装锚点齐全 ④ 中段全身中景稳定，四项全过即判通过；正向句仍必写（修视线用）：summary 无 `opening beat (牵引)` 伪标签、**全文无 `no opening close-up` / `no face close-up` 否定句**（会把特写概念招进来并诱发直视），用 `already [doing X], seen whole from head to feet at a steady medium distance, her eyes lowered to [object]`，detailed_description 用 `holds one fixed medium distance from the first frame to the last: Lili is seen whole from head to feet`（全身＋视线同句）；首帧即使半身也接受。
 - [ ] **单角色唯一性**（4.4）：**牵引拍先判形态**——形态 A（她未入画）零角色指代（不点名、不写画外方位、不建角色 `<Subject>`、无 `(S1)` 台词）；形态 B（一起走／并肩／边走边）她本就入画，改查纯横向平移 `lateral truck` 无纵深推拉＋背景横向掠过且 `distance unchanged`／`no enlargement`＋她 `clean side profile` 走路时不看镜头＋只转头无纵深位移四要素；不写她的人形；每镜有 exactly-one-instance 约束；背景只有死物，无第二人形；有宁宁出镜的镜才建 `<Subject>`。
 - [ ] **机位两层先判对**（4.6/4.7 v1.4）：先分清这一拍"谁在走"——"我"的情绪→情绪映射表；"她朝我走来"→锁机让她动，**绝不写 push-in**；无"push-in＋背景钉死"自相矛盾。
 - [ ] **情绪化机位**（4.6，每镜默认）：先定"我"这一拍的反应，按映射表选镜头运动——想靠近=推进/远离=拉远/否认=左右轻晃/同意=上下轻点/注意=焦点切换/凝视=定机；单一动作、幅度克制、缓停收尾；无 shaky cam/whip pan 大幅词。
+- [ ] **剧情指定串接机位**（4.6 例外，命中环绕/弧线/下降仰视等用户明确要求的连续机位时改查此条，不按"禁复合运动"扣分）：四要素齐全——① 用 `After ... has come fully to rest` 显式分隔两段、同帧只一段在动；② 每段各自缓停 `easing to a steady stop`；③ 位移主体唯一（只有镜头动、她不动）＋ `same size in every frame` 锚句；④ 主语永远是 the camera、"坐下"写成机位 `lowers... tilts upward` 而非 seated/身体。缺一按 D5 扣 3–5 分（此处扣分因违背串接契约，非因"复合运动"）；H3 只执行一段时拆两镜重试。
 - [ ] **她的纵深位移**（4.7，命中走来/走近即查）：机位锁死＋背景钉死＋只给她位移＋朝向不翻四要素齐全；有脚步声由远及近作纵深线索；正面走来仍飘时按三档兜底降级。
 - [ ] **位移主体唯一**（4.7）：每镜只有 1 个位移来源（镜头动或她动，不混写）；无"她变大＋机位后退"混写；跟拍列为高风险默认不用，用时写死恒定距离＋她大小不变。
+- [ ] **微表情渐变（4.8，2026-12-14 实测）：凡非位移的情绪/面色/小动作变化（脸红/僵住/笑容浮出/眼神躲/肩膀缩/手抬起），逐镜查三源——① 完成态零前置：`subject_definitions`／`summary`／soundscape 不写 `flush pink to the tips`／`cracks into a full flush`／`flush still burning`，具体完成态只在 detailed_description 渐变段出现一次；② 瞬间动词零出现：`floods`／`turns pink`／`snaps`／`cracks into`／`bursts into`／`fly up`／`dart away`／`half a beat` 全换成 `begins to gather`／`creeps up`／`deepens little by little`／`slips away slowly`／`drifts up`／`suspended beat`（禁写成否定句）；③ 中间帧有路径：hold（慌乱静态保持，脸色 natural pale tone）→ onset（第一丝粉，只在 cheeks center）→ spread & settle（cheekbones→glasses rims→ear tips 逐级＋`settles and holds`），级间用 then/last 串接不并列；**完整渐变镜 ≥6s、定机、台词只在 hold 或 settle 段、soundscape 不描写颜色**。
+- [ ] **场景可渲染性（4.9，2026-12-14 实测，逐镜查六项）**：① S1 场景名词在可渲染表——`bar` 可、`night club`／`club`／`livehouse`／`舞池` 不可（换 `bar`＋门框＋`warm amber light spilling through the doorway`），禁抽象氛围词当场景；② S2 布景只有画得出的死物——哑光墙／布艺卡座／门框／暖光，镜面／玻璃倒影／可读招牌／霓虹灯牌／LED 屏／频闪零出现，复杂人群不进画；③ S3 一镜一个暖色温（`warm amber`／`warm 2700K fill`），无多色切换/频闪；④ S4 跨镜场景一致——墙材质／家具／光色／门框位置复用同一组锚句，禁无交代的街边↔室内/昼夜/吧台↔卡座跳变；⑤ S5 其他客人只在画外作声音（`indistinct conversation beyond frame`／`soft clink of cups`），画内无第二人形；⑥ S6 家具静止（不后移/拉开/拖动/滑动）、背景钉死（她纵深位移锁机＋背景钉死，横移 `distance unchanged`，禁场景跟着动）——静态帧查不出的标 ⚠️ 补运动描述；任一 ❌ 该镜场景判不通过，S1/S2 ❌ 优先重出该镜。
+- [ ] **场景身份 vs 场景词分开判（4.9.1，2026-12-14 纠正）**：`bar` 写对了≠画面认得出是酒吧——抽帧盲测（遮台词能否报出场所名）＋硬锚点计数（吧台/酒架/高脚凳/杯盏/门框/卡座，单镜 ≥2 个可辨）；身份 ❌ 时强制 A/B 二分——判 A（H3 换 3 轮说法仍只出霓虹空壳/普通店、硬锚点渲不出）记入能力极限栏、**不扣脚本分**，改走画外声音＋她推门倚吧台的行为＋台词交代场所；判 B（脚本只写抽象氛围、零硬锚点）才补 ≥2 个硬锚点并扣脚本分；禁把"场景不像"一律甩锅脚本。
 - [ ] 评审卡六维打全，扣分具体，能力极限与可优化幅度已量化。
 
 ## 参考
 - `references/ningning-newlook-reference.jpg` / `ningning-newlook-full.png` — 第 21 轮用户新形象图（三视图＋全身立绘），外观锚点的图像依据
 - `references/ningning-character-profile.md` — 定稿档案（21 轮，自包含，含 §2.1 新形象定稿、§12 形象提示词、§12.1 ComfyUI 提示词、§9.1 五场景完整镜头、§3.4 句式轮换登记栏）
 - `references/ningning-handover-derivation.md` — 推导脉络、9 条被推翻规则、接手行动路径
-- `references/lili-character-profile.md` — **莉莉角色档案（2026-12-11 新增）**：宁宁的"外观皮肤"变体，性格/内核/五拍/交付/评审全部继承宁宁，本档案只定义外观层（成年女性精灵：铂金银白及大腿长直发＋黑细发箍＋尖精灵耳＋粉镜＋黑几何耳环＋冰蓝罗纹针织＋下胸衣弧带＋高叉连体衣＋亮黑过膝靴）与四处覆写（表情覆写为甜妹浅笑、身材细节照写覆盖"不做擦边路线"、发卡锚点迁移为发箍＋尖耳、甜妹底色上叠加"小恶魔"调味层——萌点为虚张声势→一戳就破→破防娇羞（日系小悪魔×天然），言语不沉稳、傻瓜美女感，落在标记性镜映与第 5 标签"专属"框架内，见该档案 §3.5）。用户点名"莉莉"→ 命中 S13，读本档案取外观与小恶魔调味层、读宁宁档案取性格与框架，二者拼合，**不新建 skill、不另立体系**。无四视图参考图，外观纯文字锁，D3/D4 必扣。
+- `references/lili-character-profile.md` — **莉莉角色档案（2026-12-11 新增）**：宁宁的"外观皮肤"变体，性格/内核/五拍/交付/评审全部继承宁宁，本档案只定义外观层（成年女性精灵：铂金银白及大腿长直发＋黑细发箍＋尖精灵耳＋粉镜＋黑几何耳环＋冰蓝罗纹针织＋下胸衣弧带＋高叉连体衣＋亮黑过膝靴）与四处覆写（表情覆写为甜妹浅笑、身材细节照写覆盖"不做擦边路线"、发卡锚点迁移为发箍＋尖耳、甜妹底色上叠加"小恶魔"调味层——萌点为虚张声势→一戳就破→破防娇羞（日系小悪魔×天然），言语不沉稳、傻瓜美女感，落在标记性镜映与第 5 标签"专属"框架内，见该档案 §3.5）。用户点名"莉莉"→ 命中 S13，读本档案取外观与小恶魔调味层、读宁宁档案取性格与框架，二者拼合，**不新建 skill、不另立体系**。无四视图参考图，外观纯文字锁，D3/D4 必扣。点名**"莉莉（白裙）/白裙莉莉/image.jpg 那套/原图莉莉"**→ 仍命中 S13，读该档案 **§2B** 取白裙形象层（银白高马尾＋宽黑发箍＋金框圆镜＋黑四瓣花耳坠＋黑 choker＋淡紫粉瞳＋白色单肩连衣裙＋腰链＋百褶短裙＋白色过膝袜＋白低跟玛丽珍鞋）；§2B 同时存有 ComfyUI 四视图出图提示词。**注意：「莉莉（运动）/运动莉莉」变体已于 2026-12-12 第 7 轮作废**——若用户这么说，先提醒并确认是否改走白裙形象，勿再套旧运动装提示词。
