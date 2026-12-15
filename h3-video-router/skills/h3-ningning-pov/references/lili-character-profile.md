@@ -30,7 +30,13 @@
 以下是参考图提示词的结构化整理，**逐项保留身材与服装细节**，共八组锚点。写 `<Subject 1>` 时按此顺序落地。
 
 **① 种族与体态**
-成年女性精灵（mature adult female elf），贵族式优雅气质；极端沙漏身材—— exceptionally large, heavy and full breasts、prominent natural cleavage、narrow waist、flat abdomen、wide rounded hips、extremely full shapely thighs、long slender legs；fair porcelain skin with delicate natural pink undertones，smooth realistic skin shading。
+成年女性精灵（mature adult female elf），贵族式优雅气质；**九头身超模体型（硬性，2026-12-15 用户重申目标）**——a tall, slender nine-heads-tall fashion-model figure with a small head about one ninth of the standing height, long elegant legs, a long refined torso, narrow waist, flat abdomen, slim hips, modest womanly bust and natural feminine curves, mature womanly proportions, never childlike；fair porcelain skin with delicate natural pink undertones，smooth realistic skin shading。角色内核为 23 岁上班族甜妹，体型/面相必须是九头身成熟超模，禁 Q 版幼态。
+
+> **身材比例口径（2026-12-15 第 12 轮复核，硬性）**：目标＝**九头身、正常超模体型**（用户明确重申「不要 Q 版」）。现行女仆装参考图 `wuwa_style_00077_.png` 的**面部（不含发量）约占身高 1/9**、躯干腿修长；蓬松头发会让头部视觉显大，但面部本身很小。第 12 轮实测：`v2final` 已在角色定义写九头身锚句，镜1 一采仍渲出大头、圆眼、软脸、短躯干 Q 版幼态——**仅靠角色定义压不过 H3 动漫幼态先验**，上一轮据此判「九头身达标」属认知错误，已作废。
+> - ❌ **极端沙漏词**（`Hourglass figure`／`exceptionally large/heavy/full breasts`／`wide rounded hips`／`extremely full shapely thighs`）→ 胸胯夸张（Shot46 不通过）。
+> - ❌ **弱化＋1/7 头身比**（`one seventh`／`balanced`／`petite`）→ 矮化偏幼态，禁。
+> - ✅ **正确口径＝九头身超模（第 13 轮 2 秒探针 A 组优选，零否定）**：`A tall slender nine-heads-tall fashion-model figure, a small head about one ninth of her standing height, long elegant legs, a long refined torso, narrow waist, flat abdomen, slim hips, modest womanly bust and natural feminine curves, mature womanly proportions, the same body proportions as the reference image`。**且在 `[Shot N]` detailed_description 内写一次同向锚句，只写一次**——第 13 轮 C 组证明重复两遍反而最幼态；**禁 `never childlike`／`no chibi` 等否定词**（H3 零否定写法，SKILL §4.11）。
+> - **逐镜审计必查**：面部头身比（≈1/9，Q 版大头＝❌）、躯干腿修长度（短躯干＋粗腿＝❌）、幼态（圆脸娃娃感／头大身小＝❌）、胸胯夸张度。四项任一 ❌ 判不通过、按九头身锚句改词重跑。属脚本可修项。
 
 **② 头发**
 Extremely long, silky platinum silver-white hair reaching down to the lower thighs；thick straight hair with voluminous layered strands；smooth flowing texture；long elegant back hair；dense rounded bangs partially covering the eyes；delicate face-framing side locks；several long strands falling over the chest；subtle layered hair tips；**narrow black headband running over the crown of the head**（替代宁宁的"右侧双条银发卡"，专属锚点由发卡迁移到发箍＋尖耳）。
@@ -96,7 +102,7 @@ Extremely glossy black patent leather thigh-high boots，skin-tight over-the-kne
 | ⑦ 鞋袜 | 亮黑漆皮过膝靴＋白刺绣＋细高跟 | **白色过膝长筒袜**（及大腿，纯白贴腿）＋**白色低跟玛丽珍鞋**（低粗跟、脚背带） |
 | 配饰 | 黑几何耳环、粉镜、黑发箍、无戒指 | 黑四瓣花耳坠、金圆框镜、宽黑发箍、黑 choker、无戒指；**无手表**（运动手表已作废） |
 
-**不变锚点（硬性）**：尖精灵耳、无戒指、fair porcelain skin、沙漏身材全套描写、23 岁上班族内核与甜妹性格。**本节不再使用**主设定的超长直发／细发箍／粉镜／几何耳环，也不使用已作废的运动装（运动内衣/夹克/leggings/运动手表/跑鞋）。
+**不变锚点（硬性）**：尖精灵耳、无戒指、fair porcelain skin、九头身超模体型（2026-12-15 第 12 轮复核重申禁 Q 版幼态，见 §1① 身材比例口径；旧"极端沙漏全套描写"与"1/7 弱化版"均作废）、23 岁上班族内核与甜妹性格。**本节不再使用**主设定的超长直发／细发箍／粉镜／几何耳环，也不使用已作废的运动装（运动内衣/夹克/leggings/运动手表/跑鞋）。
 
 **表情层口径（第 6 轮更新）**：现在基准图（`image.jpg`）里的表情是**温柔浅笑、眼睛清亮、嘴角微扬**（甜妹，非冷脸）。故四视图提示词的表情改成 `warm gentle smile, clear bright eyes, soft sweet demeanor`，与 §4 第 2 条覆写的甜妹底色一致。旧的 aloof／languid／haughty／半阖眼／无笑容口径**已作废**（那是更早那版长文本参考的表情，现被用户新图取代）。转入 H3 视频脚本时照旧叠加 §3.5 小恶魔「装→破→娇羞」闭环，禁写 `aloof / haughty / superior`。
 
