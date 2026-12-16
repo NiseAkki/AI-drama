@@ -1,0 +1,17 @@
+{
+  "id": "remielle",
+  "displayName": "AI-drama 桌宠",
+  "description": "AI-drama 自定义短发桌宠 / 用户提供的基本形象",
+  "cell": [
+    360,
+    672
+  ],
+  "animations": {
+    "idle": "anims/idle.webp",
+    "thinking": "anims/thinking.webp",
+    "tool": "anims/tool.webp",
+    "review": "anims/review.webp",
+    "waiting": "anims/waiting.webp",
+    "done": "anims/done.webp"
+  }
+}
