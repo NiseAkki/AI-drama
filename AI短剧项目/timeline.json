@@ -1,0 +1,563 @@
+{
+  "schema": "h3-edl/v1",
+  "title": "莉莉女仆装 · 书房送书（推导层体系首部正面示范・放宽时长版）",
+  "version": "v1-study-book-delivery-pacing-relaxed",
+  "created": "2026-12-17",
+  "source_script": "output/莉莉女仆装_书房送书_POV剧本.md",
+  "frozen_baseline": "AI短剧项目/audit/基准特征卡_shot01.md",
+  "project": "Default_Project",
+  "fps": 24,
+  "concat_variant": "二采",
+  "tracks": {
+    "main": {
+      "stage": "continue_draft",
+      "description": "主内容轨：镜1 new_draft 其余 continue_draft；父卡只取本轨前一 cue 的 takeA clip_id，绝不经插入轨。",
+      "parent_rule": "previous_main_cue.takeA.clip_id"
+    },
+    "insert": {
+      "stage": "new_draft",
+      "description": "插入轨：只落在 boundary，全部 new_draft 独立生成，不进主链父卡链。",
+      "parent_rule": "none"
+    }
+  },
+  "pacing_rules": {
+    "max_consecutive_dialogue_cues": 2,
+    "max_dialogue_run_seconds": 14,
+    "min_silence_ratio": 0.2,
+    "insert_duration_seconds": [
+      4,
+      5
+    ],
+    "max_total_seconds": 90,
+    "relaxed_by_user": "2026-12-17 用户口径『为了满足剧情演出质量，可以放宽整体时长的要求』：总时长上限 60s → 90s；多出的时长全部给主链剧情演出（新增两个无对白动作镜），不增加插入镜数量、不放宽台词密度/静默占比/离场/主题判据。单镜仍受官方 API 4–15 整数秒限制。",
+    "no_two_adjacent_inserts": true,
+    "insert_content_policy": "插入镜只能是剧本声明的 transition/afterglow；无人物、无对白、纯环境音；动机、素材与主题不得重复",
+    "intra_shot_breath_is_beat": true,
+    "silence_definition": "静默 = 画面里没有台词的时间：插入轨 + 主链无对白动作镜（kind != dialogue）；避免长片靠加空镜凑静默占比",
+    "duration_note": "官方 API duration 下限 4s；本剧插入镜 5s 由叙事所需（走廊挑书证据／依偎后的可读痕迹），非数值倒逼"
+  },
+  "narrative_fit": {
+    "spec": "AI短剧项目/插入镜适配性规范_剧本与空镜交互.md（v3：适配性／场景离场／主题明确）",
+    "allowed_after_cut_class": [
+      "boundary"
+    ],
+    "forbidden_motifs": [
+      "pacing_only",
+      "reaction"
+    ],
+    "pov_continuity": true,
+    "motif_unique": true,
+    "theme_unique": true,
+    "require_motion_inheritance_for": [
+      "transition",
+      "detail",
+      "afterglow"
+    ],
+    "opening_exempt": true,
+    "derivation_gate": {
+      "spec": "AI短剧项目/剧本设计方法论_由人物推导反应.md（§5 输入顺序／§2 推导三问／§6 落地闸门）",
+      "tool": "h3_derive.py",
+      "formula": "言行内容 = 内核 + 性格 + 技法（当前性格 B 甜软小狐狸型）",
+      "input_forbidden": "桥段名／情绪名／技法名一律不得进 L2 情境或 L3 人物任务",
+      "note": "害羞／破防自 v5.11 非必设；本剧『害羞地依偎』译为 B 克制档（别脸半秒＋鼓脸颊＋软黏尾音，不恼更坦荡地靠过来），情绪只在 emotion_result 结果列"
+    },
+    "scene_departure": {
+      "spec_section": "§二之二",
+      "allowed_scene_domains": [
+        "off_scene_landscape",
+        "associated_object",
+        "body_detail"
+      ],
+      "main_chain_anchor_terms": [
+        "floor-to-ceiling bookshelves",
+        "a dark oak writing desk",
+        "a worn leather reading chair",
+        "a brass desk lamp",
+        "the slightly curled edge of a woven rug",
+        "a tall stack of books in her arms",
+        "scattered book pages",
+        "a loose book page",
+        "the lens-side support",
+        "the lower edge of the frame",
+        "a quiet study",
+        "one dark wool sleeve edge",
+        "one book spine"
+      ],
+      "max_overlap_anchors": 0,
+      "min_new_elements": 4,
+      "body_departure_keywords": [
+        "dissolves into",
+        "bokeh",
+        "no discernible background"
+      ],
+      "policy": "插入镜与主链内容重合度越少越好，最好拍新的东西；只共享风格契约（画风/色温/画幅/帧率/无BGM/无对白/无文字），不共享可辨识场景锚点；命中任一锚点短语即 FAIL",
+      "note": "锚点短语从 SCENE/ANCHOR/接触镜契约抽取；warm lamplight 属共享风格契约，不入锚点表"
+    },
+    "thematic": {
+      "spec_section": "§二之三（v3）",
+      "max_thematic_anchors_per_insert": 1,
+      "min_readable_evidence": 2,
+      "require_main_link": true,
+      "theme_unique": true,
+      "vague_payload_terms": [
+        "氛围",
+        "留白",
+        "呼吸",
+        "余韵",
+        "过渡",
+        "节奏",
+        "光斑",
+        "景色",
+        "安静",
+        "情绪",
+        "感觉",
+        "意境"
+      ],
+      "policy": "插入镜须主题明确、言之有物：虽不出现／很少出现主链画面内容，但必须承载与主链叙事明确相关的信息增量；主题锚在主链 story_elements 中有对应、画面证据可解读，禁纯装饰氛围空镜"
+    },
+    "note": "四层闸门：推导层(h3_derive) → 适配性 → 场景离场 → 主题明确；本剧为首部按该顺序从零设计、并按用户批准放宽总时长的正面样本"
+  },
+  "cues": [
+    {
+      "id": "I1",
+      "shot_id": "shot08",
+      "track": "insert",
+      "kind": "associated_object",
+      "duration": 5,
+      "after": null,
+      "rhythm_role": "transition 开场牵引：这批书是来之前特意挑出来的，与主链书房不共框",
+      "stage": "new_draft",
+      "clip_id": "clip_20261217_235100_270425_Shot46",
+      "status": "accepted",
+      "content": "走廊边桌上单独摞出的三本书、其中一本夹着纸条书签；无人物无对白",
+      "insert_motif": "transition",
+      "inherits_motion_from": "pov_contract:tripod_locked_eye_level",
+      "scene_domain": "associated_object",
+      "departs_from": "opening:before_M1",
+      "link_to_scene": "『我』在看向门口之前先看到的走廊一角，是她抱书过来的路",
+      "new_elements": [
+        "a hallway side table",
+        "three volumes set apart",
+        "a slim paper bookmark",
+        "one volume laid face down",
+        "a narrow strip of afternoon light"
+      ],
+      "thematic_anchor": "这批书是来之前特意挑出来的",
+      "theme_link": "你要的书",
+      "narrative_payload": "走廊边桌上三本单独摞开、一本夹着纸条书签，说明她挑过书才送来",
+      "readable_evidence": [
+        "three volumes set apart",
+        "a slim paper bookmark",
+        "a hallway side table"
+      ],
+      "functional_role": "opening",
+      "visual_theme": "hallway_selected_books",
+      "fit_verdict": "fit",
+      "departure_verdict": "fit"
+    },
+    {
+      "id": "M1",
+      "shot_id": "shot01",
+      "track": "main",
+      "kind": "dialogue",
+      "duration": 8,
+      "after": "I1",
+      "rhythm_role": "发现拍：推门抱书进来、首次看镜头；埋毯角伏笔，末帧留一拍安静",
+      "stage": "new_draft",
+      "clip_id": "clip_20261217_223109_223369_Shot34",
+      "status": "accepted",
+      "dialogue": "你要的书，我给你找来啦~",
+      "cut_class": "boundary",
+      "pov_state": "tripod-locked seated POV at the desk; one focus shift spine→door; kinetic=rest; emotion=the books brought in person",
+      "intra_shot_breath": true,
+      "derivation": {
+        "l2_context": {
+          "prev_residue": "开场前无前镜；由 I1 走廊挑书引入",
+          "trigger": "桌前留着的空位与门被推开",
+          "trigger_en": "the slightly curled edge of a woven rug",
+          "feedback": "镜头焦点从书脊移到门口，视线落进画面"
+        },
+        "l3": {
+          "task": "把书交到你手上",
+          "first_reaction": "直给",
+          "loop_landing": "她把书抱到胸前站定，首次看镜头，留一拍安静"
+        },
+        "specificity": "B 的小算盘只朝离你近一点使：亲自送进来而不是放在门口，是只对你才做的小安排"
+      },
+      "emotion_result": "发现与招呼（常态高能）",
+      "story_elements": [
+        "你要的书",
+        "一摞书",
+        "翘起的织毯边角",
+        "赤足",
+        "书页散落",
+        "镜头稳住",
+        "别脸半秒",
+        "再靠一下下嘛",
+        "下次直接送进来",
+        "女仆装白泡袖",
+        "黑发箍",
+        "小声找补",
+        "反应过来的观察拍",
+        "举到镜头前的那本书"
+      ]
+    },
+    {
+      "id": "M2",
+      "shot_id": "shot02",
+      "track": "main",
+      "kind": "action",
+      "duration": 8,
+      "after": "M1",
+      "rhythm_role": "无对白动作镜：走近＋书堆遮挡＋毯角在同一构图下沿静态可见；L0 镜内呼吸",
+      "stage": "continue_draft",
+      "clip_id": "clip_20261217_230223_701787_Shot36",
+      "status": "accepted",
+      "cut_class": "no_cut",
+      "pov_state": "tripod-locked seated POV; focus stays on her; rug edge visible at bottom of same framing, no lowering of camera height; kinetic=her crossing only; emotion=unnoticed cause",
+      "intra_shot_breath": true,
+      "derivation": {
+        "l2_context": {
+          "prev_residue": "她抱书站定、毯角已在脚前",
+          "trigger": "织毯翘起的边角与遮住下半视野的书堆",
+          "trigger_en": "the slightly curled edge of a woven rug",
+          "feedback": "镜头焦点仍在她、毯角在同一构图下沿可见，她未察觉"
+        },
+        "l3": {
+          "task": "走到书桌前把书放下",
+          "first_reaction": "先动手再开口",
+          "loop_landing": "赤足将踩上毯角，书堆上层开始滑动"
+        },
+        "specificity": "B 抱着东西凑近、想一次全带来；书堆高过视线是她性格的后果"
+      },
+      "emotion_result": "专注送书（常态，无情绪事件）",
+      "story_elements": [
+        "你要的书",
+        "一摞书",
+        "翘起的织毯边角",
+        "赤足",
+        "书页散落",
+        "镜头稳住",
+        "别脸半秒",
+        "再靠一下下嘛",
+        "下次直接送进来",
+        "女仆装白泡袖",
+        "黑发箍",
+        "小声找补",
+        "反应过来的观察拍",
+        "举到镜头前的那本书"
+      ]
+    },
+    {
+      "id": "M3",
+      "shot_id": "shot03",
+      "track": "main",
+      "kind": "action",
+      "duration": 7,
+      "after": "M2",
+      "rhythm_role": "放宽时长新增：赤足踩毯角＋书堆倾斜＋收肘稳书，末帧开始失衡；无对白",
+      "stage": "continue_draft",
+      "clip_id": "clip_20261217_231122_658843_Shot38",
+      "status": "accepted",
+      "cut_class": "no_cut",
+      "pov_state": "tripod-locked seated POV, no camera-side movement; kinetic=her foot catching and stack tilting; emotion=one thing going wrong",
+      "intra_shot_breath": true,
+      "derivation": {
+        "l2_context": {
+          "prev_residue": "书堆上层开始滑动、赤足将踩上毯角",
+          "trigger": "赤足踩上毯角、书堆开始倾斜",
+          "trigger_en": "a tall stack of books in her arms",
+          "feedback": "镜头保持不动；她把肘收回来稳书堆，视线落一次毯角"
+        },
+        "l3": {
+          "task": "把书堆稳住再走到桌前",
+          "first_reaction": "先动手再开口",
+          "loop_landing": "书堆倾过肩，她开始朝镜头方向失去平衡"
+        },
+        "specificity": "B 的小算盘是书一本也别少，先顾书再顾自己；换陌生人会先放手"
+      },
+      "emotion_result": "稳住书堆的专注（常态，无情绪事件）",
+      "story_elements": [
+        "你要的书",
+        "一摞书",
+        "翘起的织毯边角",
+        "赤足",
+        "书页散落",
+        "镜头稳住",
+        "别脸半秒",
+        "再靠一下下嘛",
+        "下次直接送进来",
+        "女仆装白泡袖",
+        "黑发箍",
+        "小声找补",
+        "反应过来的观察拍",
+        "举到镜头前的那本书"
+      ]
+    },
+    {
+      "id": "M4",
+      "shot_id": "shot04",
+      "track": "main",
+      "kind": "dialogue",
+      "duration": 9,
+      "after": "M3",
+      "rhythm_role": "峰值·恋爱喜剧的意外三拍：书滑脱翻飞扑空→肩撞镜头侧支撑、镜头短促下沉一次锁死→落定先问'书没摔着吧'；一拍安静；接触镜契约",
+      "stage": "continue_draft",
+      "clip_id": "clip_20261218_004207_609681_Shot48",
+      "status": "accepted",
+      "dialogue": "诶——？／书、书没摔着吧",
+      "cut_class": "no_cut",
+      "pov_state": "tripod-locked seated POV absorbing one soft jolt and settling; kinetic=her loss of balance only; emotion=startled stillness",
+      "intra_shot_breath": true,
+      "derivation": {
+        "l2_context": {
+          "prev_residue": "倾过肩的书堆与开始失衡的身体",
+          "trigger": "书堆越过平衡点、上层书开始滑脱，她双手扑空",
+          "trigger_en": "a tall stack of books in her arms",
+          "feedback": "镜头一次短促下沉后锁死；书页翻飞散落到画面下沿、一拍安静"
+        },
+        "l3": {
+          "task": "别让书摔坏",
+          "first_reaction": "先动手再开口",
+          "loop_landing": "她撞在镜头侧支撑上停住，先低头确认散落书页、问书没摔着吧，喜剧在'先关心书'"
+        },
+        "specificity": "B 出事第一句先问对方在意的东西而不是喊疼；符合对你好的小算盘与不设愧疚债"
+      },
+      "emotion_result": "失衡与被稳稳托住后的短暂慌乱（峰值）",
+      "story_elements": [
+        "你要的书",
+        "一摞书",
+        "翘起的织毯边角",
+        "赤足",
+        "书页散落",
+        "镜头稳住",
+        "别脸半秒",
+        "再靠一下下嘛",
+        "下次直接送进来",
+        "女仆装白泡袖",
+        "黑发箍",
+        "小声找补",
+        "反应过来的观察拍",
+        "举到镜头前的那本书"
+      ]
+    },
+    {
+      "id": "M5",
+      "shot_id": "shot05",
+      "track": "main",
+      "kind": "action",
+      "duration": 8,
+      "after": "M4",
+      "rhythm_role": "反应过来·喜剧的延迟：先低头确认书→视线慢慢抬回镜头→意识到太近僵一拍→脸侧开半秒；无对白观察拍",
+      "stage": "continue_draft",
+      "clip_id": "clip_20261218_004730_725178_Shot49",
+      "status": "accepted",
+      "cut_class": "no_cut",
+      "pov_state": "tripod-locked seated POV, perfectly still, no jolt or tilt; kinetic=settled; emotion=the pause of taking it in",
+      "intra_shot_breath": true,
+      "derivation": {
+        "l2_context": {
+          "prev_residue": "她停在镜头侧、散落书页就在身侧",
+          "trigger": "散落书页就在身侧与镜头完全不再晃动",
+          "trigger_en": "scattered book pages",
+          "feedback": "她先低头确认书、视线才抬回镜头，身体僵一拍后把脸侧开半秒，仍不动"
+        },
+        "l3": {
+          "task": "确认眼前这一下的状况",
+          "first_reaction": "先观察不打扰",
+          "loop_landing": "静止停在支撑上、目光回到镜头又侧开，一拍完整安静（窘是延迟到来的）"
+        },
+        "specificity": "B 的软黏：换陌生人会立刻起身道歉退开；她先看清再决定继续靠着，符合不恼、不设愧疚债"
+      },
+      "emotion_result": "看清被托住后的短暂静止（观察拍，无情绪事件）",
+      "story_elements": [
+        "你要的书",
+        "一摞书",
+        "翘起的织毯边角",
+        "赤足",
+        "书页散落",
+        "镜头稳住",
+        "别脸半秒",
+        "再靠一下下嘛",
+        "下次直接送进来",
+        "女仆装白泡袖",
+        "黑发箍",
+        "小声找补",
+        "反应过来的观察拍",
+        "举到镜头前的那本书"
+      ]
+    },
+    {
+      "id": "M6",
+      "shot_id": "shot06",
+      "track": "main",
+      "kind": "dialogue",
+      "duration": 9,
+      "after": "M5",
+      "rhythm_role": "依偎·言行不一的喜感：嘴上'再让我靠一下下'、身体一寸不动甚至更贴过去、手按住书页留住这一刻（B 克制档）",
+      "stage": "continue_draft",
+      "clip_id": "clip_20261217_232812_197616_Shot41",
+      "status": "accepted",
+      "dialogue": "……那再让我靠一下下嘛",
+      "cut_class": "boundary",
+      "pov_state": "tripod-locked seated POV with one small vertical tilt; kinetic=settled; emotion=leaning stays",
+      "intra_shot_breath": true,
+      "derivation": {
+        "l2_context": {
+          "prev_residue": "她停在镜头侧、视线落回镜头，安静还在",
+          "trigger": "她看清自己被稳稳托着、书页就在旁边",
+          "trigger_en": "the lens-side support",
+          "feedback": "镜头一次极缓上下轻点（＝那一眼被接住）"
+        },
+        "l3": {
+          "task": "让这个姿势继续待一会儿",
+          "first_reaction": "绕一下再给",
+          "loop_landing": "脸侧开半秒＋鼓脸颊，嘴上找补但身体更贴向镜头侧支撑、手按住书页，赖着不动"
+        },
+        "specificity": "档案 §1.6：B 失控不恼、不爆红，笑着认栽再反手撒娇；换陌生人会立刻起身道歉，她不会"
+      },
+      "emotion_result": "别脸半秒后软黏常态的依偎（无高情绪事件）",
+      "story_elements": [
+        "你要的书",
+        "一摞书",
+        "翘起的织毯边角",
+        "赤足",
+        "书页散落",
+        "镜头稳住",
+        "别脸半秒",
+        "再靠一下下嘛",
+        "下次直接送进来",
+        "女仆装白泡袖",
+        "黑发箍",
+        "小声找补",
+        "反应过来的观察拍",
+        "举到镜头前的那本书"
+      ]
+    },
+    {
+      "id": "I2",
+      "shot_id": "shot09",
+      "track": "insert",
+      "kind": "body_detail",
+      "duration": 5,
+      "after": "M6",
+      "rhythm_role": "afterglow：M6 情绪已被接住后，放大她身侧那一小片未收拾的痕迹",
+      "stage": "new_draft",
+      "clip_id": "clip_20261217_234235_988708_Shot44",
+      "status": "accepted",
+      "content": "白泡袖袖口边缘＋一页折角的散落书页＋几缕发丝，背景全溶暖金 bokeh；无人物全身无对白",
+      "insert_motif": "afterglow",
+      "inherits_motion_from": "M6",
+      "scene_domain": "body_detail",
+      "departs_from": "M6",
+      "link_to_scene": "镜头凑近放大她身侧那一小片，主链书房完全退出画面",
+      "new_elements": [
+        "a folded corner of one page",
+        "the edge of a white puff sleeve",
+        "a few strands of platinum silver-white hair",
+        "soft warm golden bokeh",
+        "one faint crease in the cloth"
+      ],
+      "thematic_anchor": "散开的书页还压在她身侧，她没去捡",
+      "theme_link": "书页散落",
+      "narrative_payload": "一页折角的书页和白泡袖袖口同框，说明那一摔之后她选择继续靠着而不是起身收拾",
+      "readable_evidence": [
+        "a folded corner of one page",
+        "the edge of a white puff sleeve",
+        "soft warm golden bokeh"
+      ],
+      "functional_role": "afterglow",
+      "visual_theme": "sleeve_and_folded_page",
+      "fit_verdict": "fit",
+      "departure_verdict": "fit"
+    },
+    {
+      "id": "M7",
+      "shot_id": "shot07",
+      "track": "main",
+      "kind": "dialogue",
+      "duration": 8,
+      "after": "I2",
+      "rhythm_role": "收束：举起最上面一本、轻声约下次，机位静止到末帧",
+      "stage": "continue_draft",
+      "clip_id": "clip_20261217_233428_989764_Shot42",
+      "status": "accepted",
+      "dialogue": "下次我直接送进来，不绕这圈地毯了",
+      "cut_class": "boundary",
+      "pov_state": "tripod-locked seated POV; focus book→her; kinetic=rest; emotion=small promise",
+      "intra_shot_breath": false,
+      "derivation": {
+        "l2_context": {
+          "prev_residue": "I2 放大后回到书桌视角，她仍靠在镜头侧",
+          "trigger": "最上面那本被举到镜头前",
+          "trigger_en": "a loose book page",
+          "feedback": "镜头焦点落回书脊，她的笑被看见"
+        },
+        "l3": {
+          "task": "给下一次进来留个不催的理由",
+          "first_reaction": "直给",
+          "loop_landing": "书停在画面下沿，镜内安静到末帧"
+        },
+        "specificity": "B 的轻赖皮式台阶：约下次却不索取承诺，守住对等平视与退出权"
+      },
+      "emotion_result": "轻声约定（常态）",
+      "story_elements": [
+        "你要的书",
+        "一摞书",
+        "翘起的织毯边角",
+        "赤足",
+        "书页散落",
+        "镜头稳住",
+        "别脸半秒",
+        "再靠一下下嘛",
+        "下次直接送进来",
+        "女仆装白泡袖",
+        "黑发箍",
+        "小声找补",
+        "反应过来的观察拍",
+        "举到镜头前的那本书"
+      ]
+    }
+  ],
+  "final_order": [
+    "I1",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "I2",
+    "M7"
+  ],
+  "generation_order": {
+    "phase_1_main": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7"
+    ],
+    "phase_2_insert": [
+      "I1",
+      "I2"
+    ],
+    "rule": "主链先按 continue_draft 顺序生成（每镜一采后立即二采、自动闭环），全部完成后再用 new_draft 逐个生成插入轨；插入轨不得插入主链父卡链。"
+  },
+  "stitch": {
+    "node_id": "6160",
+    "class_type": "AmiaomiaoH3_H3LongBuilderV3",
+    "variant_policy": "仅二采",
+    "join_mode": "auto（参数一致无损直拷，否则重编码）",
+    "asset_kind": "dual",
+    "playback_speed": "1.0x",
+    "output_name": "书房送书_EDL_v1.mp4",
+    "output_dir": "D:/Comfyui-WF-2026.8.8/ComfyUI/output/h3_long/Default_Project",
+    "deliver_to": "output/书房送书_EDL_v1_完整片.mp4",
+    "order_source": "final_order -> cue.clip_id -> clip_order（逗号分隔）",
+    "exclude_source": "clip bin 索引中不在 final_order 的全部 clip_id -> exclude_clips（逗号分隔）",
+    "report_to": "output/书房送书_EDL_v1_拼接报告.md"
+  }
+}
