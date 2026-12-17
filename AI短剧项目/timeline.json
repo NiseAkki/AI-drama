@@ -1,7 +1,7 @@
 {
   "schema": "h3-edl/v1",
   "title": "莉莉女仆装 · 书房送书（推导层体系首部正面示范・放宽时长版）",
-  "version": "v1-study-book-delivery-pacing-relaxed",
+  "version": "v2-study-book-delivery-comic-accident",
   "created": "2026-12-17",
   "source_script": "output/莉莉女仆装_书房送书_POV剧本.md",
   "frozen_baseline": "AI短剧项目/audit/基准特征卡_shot01.md",
@@ -115,7 +115,7 @@
       ],
       "policy": "插入镜须主题明确、言之有物：虽不出现／很少出现主链画面内容，但必须承载与主链叙事明确相关的信息增量；主题锚在主链 story_elements 中有对应、画面证据可解读，禁纯装饰氛围空镜"
     },
-    "note": "四层闸门：推导层(h3_derive) → 适配性 → 场景离场 → 主题明确；本剧为首部按该顺序从零设计、并按用户批准放宽总时长的正面样本"
+    "note": "v2 意外版：M4/M5/M6 由静态状态句改为有序物理动作链（滑脱翻飞→扑空撞撑→先问书／后知后觉／言行不一赖着），喜剧由动作承载；静态版备份 output/_备份_20261218_书房送书_静态版/"
   },
   "cues": [
     {
@@ -396,7 +396,7 @@
       "after": "M5",
       "rhythm_role": "依偎·言行不一的喜感：嘴上'再让我靠一下下'、身体一寸不动甚至更贴过去、手按住书页留住这一刻（B 克制档）",
       "stage": "continue_draft",
-      "clip_id": "clip_20261217_232812_197616_Shot41",
+      "clip_id": "clip_20261218_005215_394711_Shot50",
       "status": "accepted",
       "dialogue": "……那再让我靠一下下嘛",
       "cut_class": "boundary",
@@ -553,11 +553,11 @@
     "join_mode": "auto（参数一致无损直拷，否则重编码）",
     "asset_kind": "dual",
     "playback_speed": "1.0x",
-    "output_name": "书房送书_EDL_v1.mp4",
+    "output_name": "书房送书_EDL_v2_意外版.mp4",
     "output_dir": "D:/Comfyui-WF-2026.8.8/ComfyUI/output/h3_long/Default_Project",
-    "deliver_to": "output/书房送书_EDL_v1_完整片.mp4",
+    "deliver_to": "output/书房送书_EDL_v2_意外版_完整片.mp4",
     "order_source": "final_order -> cue.clip_id -> clip_order（逗号分隔）",
     "exclude_source": "clip bin 索引中不在 final_order 的全部 clip_id -> exclude_clips（逗号分隔）",
-    "report_to": "output/书房送书_EDL_v1_拼接报告.md"
+    "report_to": "output/书房送书_EDL_v2_意外版_拼接报告.md"
   }
 }
