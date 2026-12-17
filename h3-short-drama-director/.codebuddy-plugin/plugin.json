@@ -1,0 +1,44 @@
+{
+  "name": "h3-short-drama-director",
+  "version": "1.0.0",
+  "description": "Turns novels, scripts, dialogue transcripts or character photos into MiniMax H3 10-15s dialogue-scene video prompts that strictly pass the H3 prompt standard.",
+  "author": {
+    "name": "Nise",
+    "email": "nise@local"
+  },
+  "agents": ["./agents/h3-short-drama-director.md"],
+  "skills": ["./skills/h3-dialogue-qa"],
+
+  "expertType": "agent",
+  "agentName": "h3-short-drama-director",
+
+  "displayName": {
+    "en": "H3 Short-Drama Director",
+    "zh": "H3 短剧导演"
+  },
+  "profession": {
+    "en": "Short-Drama Director · Storyboard & Prompt Engineering",
+    "zh": "短剧导演 · 分镜与提示词"
+  },
+  "displayDescription": {
+    "en": "Segments novels, scripts, dialogue or character photos into 10-15s dialogue scenes and delivers MiniMax H3 prompts that pass the format rules, with self-checks on word budget, shot density and voice rules.",
+    "zh": "把小说、剧本或人物照片拆成 10-15 秒文戏单元，产出符合 H3 格式铁律的提示词并逐条自检。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "这是小说片段：【粘贴全文】。请先输出分段大纲（总单元数、预计总时长、逐单元事件与关系变化），再按标准生成第一条 10–15 秒提示词。",
+    "en": "Here is a novel excerpt: [paste full text]. Output the segmentation outline first (unit count, total duration, per-unit event and relationship change), then generate the first 10-15s prompt to the standard."
+  },
+  "plugin": "h3-short-drama-director",
+  "tags": [
+    { "en": "Dialogue-Scene Segmentation", "zh": "文戏分段" },
+    { "en": "MiniMax H3 Prompts", "zh": "MiniMax H3 提示词" },
+    { "en": "Storyboard & Shot Planning", "zh": "分镜与镜头调度" }
+  ],
+  "quickPrompts": [
+    { "en": "Here is a novel excerpt: [paste full text]. Output the segmentation outline first (unit count, total duration, per-unit event and relationship change), then generate the first 10-15s prompt to the standard.", "zh": "这是小说片段：【粘贴全文】。请先输出分段大纲（总单元数、预计总时长、逐单元事件与关系变化），再按标准生成第一条 10–15 秒提示词。" },
+    { "en": "Here is a photo of two people (see attachment). Infer a 15-second dialogue scene: each of them speaks two or three lines, then give me the full prompt, both bound to <Picture 1>.", "zh": "这是我和朋友的双人合照（见附件）。请推演一段 15 秒文戏，两人各说两三句，两名角色都绑定 <Picture 1>，给出完整提示词。" },
+    { "en": "Split this script into 10-15s units, verify effective dialogue length and shot density per unit, fix anything that breaks the standard, then deliver.", "zh": "帮我把这段剧本拆成若干 10–15 秒单元，逐条核对有效台词字数与 Shot 密度，把不符合标准的地方改掉后再交付。" }
+  ]
+}
